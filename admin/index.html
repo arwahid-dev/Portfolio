@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio admin</title>
+<style>body{font:15px/1.5 system-ui;background:#E8EDF4;color:#0A1A33;margin:0;padding:24px;max-width:900px;margin:auto}
+input,textarea{width:100%;padding:8px;border:1px solid #9ab;border-radius:8px;font:inherit;background:#fff}textarea{min-height:70px}
+.f{margin:10px 0}label{font-weight:600;display:block;margin-bottom:3px;text-transform:capitalize}
+fieldset,.it{border:1.5px solid #0A1A33;border-radius:12px;margin:12px 0;padding:12px}
+button{background:#2E52FF;color:#fff;border:0;border-radius:99px;padding:8px 18px;font:inherit;cursor:pointer;margin:4px 4px 4px 0}button.g{background:#0A1A33}button.r{background:#c0392b}
+#bar{position:sticky;top:0;background:#E8EDF4;padding:10px 0;z-index:5}#msg{font-weight:600}</style>
+<h1>Portfolio admin</h1><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');let C,sha,cfg=JSON.parse(localStorage.cfg||'{}'),tab;
+const A=p=>`https://api.github.com/repos/${cfg.repo}/contents/${p}`,H=()=>({Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'});
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+const say=t=>{const m=$('#msg');if(m)m.textContent=t};
+function login(){app.innerHTML=`<p>Create a fine-grained GitHub token for this one repo with <b>Contents: Read and write</b>. It stays in this browser only.</p>
+<div class=f><label>Repository (user/repo)</label><input id=r value="${cfg.repo||''}"></div><div class=f><label>Branch</label><input id=b value="${cfg.branch||'main'}"></div>
+<div class=f><label>Token</label><input id=t type=password value="${cfg.token||''}"></div><button id=go>Sign in</button><p id=msg></p>`;
+$('#go').onclick=async()=>{cfg={repo:$('#r').value.trim(),branch:$('#b').value.trim(),token:$('#t').value.trim()};localStorage.cfg=JSON.stringify(cfg);await load()}}
+async function load(){const r=await fetch(A('data/content.json')+'?ref='+cfg.branch,{headers:H()});
+if(!r.ok){login();say('Sign-in failed ('+r.status+'). Check the repo name, branch and token.');return}
+const j=await r.json();sha=j.sha;C=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));tab=Object.keys(C)[0];shell()}
+function shell(){app.innerHTML=`<div id=bar>${Object.keys(C).map(k=>`<button class="${k==tab?'':'g'}" data-k=${k}>${k}</button>`).join('')}<br>
+<button id=pub>Publish to site</button><a href="../index.html?preview=1" target=_blank><button class=g>Preview draft</button></a><button class=g id=out>Sign out</button> <span id=msg></span></div><div id=ed></div>`;
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{tab=b.dataset.k;shell()});
+$('#out').onclick=()=>{localStorage.removeItem('cfg');cfg={};login()};$('#pub').onclick=publish;
+const w=document.createElement('div');build(w,C,tab);$('#ed').append(w)}
+const dirty=()=>localStorage.draft=JSON.stringify(C);
+const blank=o=>Array.isArray(o)?[]:typeof o=='object'&&o?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,blank(v)])):typeof o=='boolean'?false:typeof o=='number'?0:'';
+function build(box,P,k){const v=P[k],w=document.createElement('div');w.className='f';const l=document.createElement('label');l.textContent=k;
+if(Array.isArray(v)&&v.every(x=>typeof x=='object')&&v.length||Array.isArray(v)&&v.length==0&&0){
+const wrap=document.createElement('div');wrap.append(l);const draw=()=>{wrap.querySelectorAll('.it').forEach(e=>e.remove());v.forEach((it,i)=>{const d=document.createElement('div');d.className='it';
+Object.keys(it).forEach(kk=>build(d,it,kk));
+[['Up',()=>{if(i>0){[v[i-1],v[i]]=[v[i],v[i-1]];dirty();draw()}}],['Down',()=>{if(i<v.length-1){[v[i+1],v[i]]=[v[i],v[i+1]];dirty();draw()}}],['Delete',()=>{if(confirm('Delete this item?')){v.splice(i,1);dirty();draw()}}]].forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.className=n=='Delete'?'r':'g';b.onclick=f;d.append(b)});wrap.insertBefore(d,add)})};
+const add=document.createElement('button');add.textContent='Add item to '+k;add.onclick=()=>{v.push(blank(v[0]));dirty();draw()};wrap.append(add);draw();box.append(wrap);return}
+if(Array.isArray(v)){const i=document.createElement('input');i.value=v.join(', ');i.oninput=()=>{P[k]=i.value.split(',').map(s=>s.trim()).filter(Boolean);dirty()};w.append(l,i)}
+else if(typeof v=='boolean'){const i=document.createElement('input');i.type='checkbox';i.style.width='auto';i.checked=v;i.onchange=()=>{P[k]=i.checked;dirty()};l.append(' ',i);w.append(l)}
+else if(typeof v=='object'){const f=document.createElement('fieldset');f.append(Object.assign(document.createElement('legend'),{textContent:k}));Object.keys(v).forEach(kk=>build(f,v,kk));box.append(f);return}
+else{const long=String(v).length>70,i=document.createElement(long?'textarea':'input');i.value=v;i.oninput=()=>{P[k]=i.value;dirty()};w.append(l,i);
+if(/image|photo/.test(k)){const u=document.createElement('input');u.type='file';u.accept='image/*';u.onchange=async()=>{const f=u.files[0];if(!f)return;say('Uploading image...');const s=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f)});
+const path='assets/uploads/'+Date.now()+'-'+f.name.replace(/[^\w.-]/g,'_'),r=await fetch(A(path),{method:'PUT',headers:H(),body:JSON.stringify({message:'Upload image',content:s,branch:cfg.branch})});
+if(r.ok){i.value=path;P[k]=path;dirty();say('Image uploaded. Publish to keep the link.')}else say('Upload failed ('+r.status+')')};w.append(u)}}
+box.append(w)}
+async function publish(){say('Publishing...');let r=await fetch(A('data/content.json')+'?ref='+cfg.branch,{headers:H()});sha=(await r.json()).sha;
+r=await fetch(A('data/content.json'),{method:'PUT',headers:H(),body:JSON.stringify({message:'Update portfolio content',content:b64(JSON.stringify(C,null,1)),sha,branch:cfg.branch})});
+if(r.ok){localStorage.removeItem('draft');say('Published. The live site updates in about a minute.')}else say('Publish failed ('+r.status+'). Check token permissions.')}
+cfg.repo&&cfg.token?load():login();
+</script></html>
