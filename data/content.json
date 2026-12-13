@@ -16,7 +16,8 @@
   "facebook": "",
   "instagram": "",
   "available": "Open to opportunities",
-  "phone": "123456789"
+  "phone": "123456789",
+  "resume": ""
  },
  "stats": [
   {
@@ -84,9 +85,9 @@
     "Trello or Jira"
    ],
    "result": "Developers get one clear brief per task and clients confirm scope before work starts, so surprise changes drop.",
-   "sample": false,
    "image": "",
-   "link": ""
+   "link": "",
+   "status": "Done"
   },
   {
    "title": "Sprint and Milestone Tracker",
@@ -113,9 +114,9 @@
     "Slack or WhatsApp"
    ],
    "result": "Clients see progress without asking, and blockers are caught while they are still small.",
-   "sample": false,
    "image": "",
-   "link": ""
+   "link": "",
+   "status": "Done"
   },
   {
    "title": "API Integration Test Plan",
@@ -142,9 +143,9 @@
     "Jira or Trello"
    ],
    "result": "Releases go out with tested flows, a known-issues list and a signed acceptance.",
-   "sample": false,
    "image": "",
-   "link": ""
+   "link": "",
+   "status": "Done"
   },
   {
    "title": "Documentation and Handover Hub",
@@ -171,9 +172,9 @@
     "Google Drive"
    ],
    "result": "New team members and clients can find answers without asking.",
-   "sample": false,
    "image": "",
-   "link": ""
+   "link": "",
+   "status": "Done"
   },
   {
    "title": "Hospital Appointment App, UX Case Study",
@@ -200,9 +201,9 @@
     "Prototyping"
    ],
    "result": "A tested booking flow with a clear path from search to confirmation, ready for developer handover.",
-   "sample": false,
    "image": "",
-   "link": ""
+   "link": "",
+   "status": "Done"
   },
   {
    "title": "Admin Dashboard UI Kit",
@@ -229,9 +230,9 @@
     "Accessibility checks"
    ],
    "result": "New screens are assembled from tested parts, so design and build both go faster.",
-   "sample": false,
    "image": "",
-   "link": ""
+   "link": "",
+   "status": "Done"
   },
   {
    "title": "Tech Startup Brand Identity",
@@ -258,9 +259,9 @@
     "Brand guidelines"
    ],
    "result": "One consistent identity that anyone on the team can apply correctly.",
-   "sample": false,
    "image": "",
-   "link": ""
+   "link": "",
+   "status": "Done"
   },
   {
    "title": "Social Media Campaign Pack",
@@ -287,9 +288,9 @@
     "Adobe Lightroom"
    ],
    "result": "A matching set of launch visuals, ready to publish on time.",
-   "sample": false,
    "image": "",
-   "link": ""
+   "link": "",
+   "status": "Done"
   },
   {
    "title": "Early-Stage Hearing Loss Prediction",
@@ -314,9 +315,9 @@
     "Machine learning"
    ],
    "result": "Completed as the BSc thesis at East Delta University.",
-   "sample": false,
    "image": "",
-   "link": ""
+   "link": "",
+   "status": "Done"
   },
   {
    "title": "Secure Deepfake Audio Detection",
@@ -342,9 +343,9 @@
     "Adversarial training"
    ],
    "result": "89.00% accuracy and 90.04% F1-score. Presented at IDAA 2025 and published by Atlantis Press, pages 932 to 946.",
-   "sample": false,
    "image": "",
-   "link": ""
+   "link": "",
+   "status": "Done"
   }
  ],
  "experience": [

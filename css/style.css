@@ -123,3 +123,8 @@ footer{padding:0 clamp(12px,2vw,24px) clamp(12px,2vw,24px);background:none;borde
 .wm{background:none;-webkit-text-stroke:1.4px #3b5fa8;margin:4vw 0 0;padding-bottom:.08em}
 @media(max-width:900px){.fc2 .fcols{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.fc2 .fcols{grid-template-columns:1fr}.wm{margin:26px 0 0;font-size:12vw;text-align:left}.fc2{border-radius:12px}}
+
+.tag.done:before{content:"✔ "}.tag.done{border-color:#4ade80;color:#4ade80}
+.tag.ongoing{border-color:#fbbf24;color:#fbbf24}.tag.ongoing:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fbbf24;margin-right:7px;animation:bk 1.4s infinite}
+nav .rb{border:1px solid var(--c);color:var(--c);border-radius:99px;padding:6px 16px}nav .rb:hover{background:var(--c);color:#04101c}
+@media(max-width:600px){nav .hm{display:none}nav .rb{padding:5px 12px}}
