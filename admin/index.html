@@ -25,6 +25,7 @@ const HT={roles:'One per line. Shown in a ring around your photo and typed in th
 const LONG=new Set(['about','tagline','text','summary','problem','result']);
 const PT={name:'',role:'',roles:[],tagline:'',about:'',email:'',phone:'',location:'',photo:'',linkedin:'',facebook:'',instagram:'',available:''};
 const T={stats:{n:0,l:''},services:{tag:'',title:'',text:''},projects:{title:'',type:'Operations',year:'2026',role:'',summary:'',problem:'',process:[],deliverables:[],tools:[],result:'',sample:true,image:'',link:''},experience:{org:'',title:'',period:'',text:''},achievements:{tag:'',title:'',text:''},certificates:{title:'',issuer:'',image:''}};
+const BASE=location.origin+location.pathname.replace(/admin(\/(index\.html)?)?$/,'');
 let C,cfg=JSON.parse(localStorage.cfg||'{}'),tab;
 const A=p=>`https://api.github.com/repos/${cfg.repo}/contents/${p}`,H=()=>({Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'});
 const b64=s=>btoa(unescape(encodeURIComponent(s))),say=t=>{const m=$('#msg');if(m)m.textContent=t};
@@ -36,7 +37,7 @@ if(!r.ok){login('Sign-in failed ('+r.status+'). Check repository, branch and tok
 const j=await r.json();C=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
 const dr=localStorage.draft;if(dr&&confirm('You have unsaved changes from last time. Restore them?'))C=JSON.parse(dr);else localStorage.removeItem('draft');
 tab=Object.keys(TABS).find(k=>k in C)||Object.keys(C)[0];shell()}
-function shell(){app.innerHTML=`<header><div class="row"><h1>Portfolio admin</h1><div class="row"><button id="pub">Publish to site</button><a class="b g" href="../index.html?preview=1" target="_blank">Preview draft</a><button class="g" id="out">Sign out</button></div></div><div id="msg" style="margin-top:6px"></div><div class="tabs">${Object.keys(C).map(k=>`<button class="${k==tab?'':'g'} s" data-k="${k}">${TABS[k]||k}</button>`).join('')}</div></header><div id="ed"><h2 style="margin:24px 0 0">${TABS[tab]||tab}</h2><small>${TH[tab]||''}</small></div>`;
+function shell(){app.innerHTML=`<header><div class="row"><h1>Portfolio admin</h1><div class="row"><button id="pub">Publish to site</button><a class="b g" href="${BASE}index.html?preview=1" target="_blank">Preview draft</a><button class="g" id="out">Sign out</button></div></div><div id="msg" style="margin-top:6px"></div><div class="tabs">${Object.keys(C).map(k=>`<button class="${k==tab?'':'g'} s" data-k="${k}">${TABS[k]||k}</button>`).join('')}</div></header><div id="ed"><h2 style="margin:24px 0 0">${TABS[tab]||tab}</h2><small>${TH[tab]||''}</small></div>`;
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{tab=b.dataset.k;shell()});$('#out').onclick=()=>{localStorage.removeItem('cfg');cfg={};login()};$('#pub').onclick=publish;
 const v=C[tab],box=$('#ed');
 if(Array.isArray(v)){if(T[tab])box.append(objList(v,T[tab]));else box.append(F(C,tab))}
@@ -51,13 +52,13 @@ if(Array.isArray(v)){const i=el('textarea');i.rows=Math.max(3,v.length+1);i.valu
 if(k=='type'){const s=el('select');[...new Set(['Operations','UI/UX','Graphics','Research',v])].forEach(o=>{const op=el('option');op.textContent=o;s.append(op)});s.value=v;s.onchange=()=>{P[k]=s.value;mark()};w.append(s);return w}
 const i=el(LONG.has(k)||String(v).length>70?'textarea':'input'),num=typeof v==='number';if(num)i.type='number';i.value=v;i.oninput=()=>{P[k]=num?+i.value:i.value;mark()};
 if(/^(link|linkedin|facebook|instagram)$/.test(k))i.placeholder='https://...';w.append(i);
-if(/^(image|photo)$/.test(k)){const pv=el('img','pv'),sp=()=>{pv.style.display=i.value?'block':'none';pv.src=/^https?:/.test(i.value)?i.value:'../'+i.value};sp();i.addEventListener('input',sp);
+if(/^(image|photo)$/.test(k)){const pv=el('img','pv'),sp=()=>{pv.style.display=i.value?'block':'none';pv.src=/^https?:/.test(i.value)?i.value:BASE+i.value};sp();i.addEventListener('input',sp);
 const u=el('input');u.type='file';u.accept='image/*';u.style.marginTop='8px';u.onchange=async()=>{const f=u.files[0];if(!f)return;say('Uploading image...');const s=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f)});
 const path='assets/uploads/'+Date.now()+'-'+f.name.replace(/[^\w.-]/g,'_'),r=await fetch(A(path),{method:'PUT',headers:H(),body:JSON.stringify({message:'Upload image',content:s,branch:cfg.branch})});
 if(r.ok){i.value=path;P[k]=path;mark();say('Image uploaded. Click Publish to use it. The preview appears after the site rebuilds.')}else say('Upload failed ('+r.status+').')};w.append(pv,u)}
 return w}
 async function publish(){say('Publishing...');let r=await fetch(A('data/content.json')+'?ref='+cfg.branch,{headers:H()});if(!r.ok){say('Could not reach the repo ('+r.status+').');return}const sha=(await r.json()).sha;
 r=await fetch(A('data/content.json'),{method:'PUT',headers:H(),body:JSON.stringify({message:'Update portfolio content',content:b64(JSON.stringify(C,null,1)),sha,branch:cfg.branch})});
-if(r.ok){localStorage.removeItem('draft');say('Published. The live site updates in about a minute.')}else say('Publish failed ('+r.status+'). Check the token has Contents: Read and write.')}
+if(r.ok){localStorage.removeItem('draft');say('Published. The live site updates in about a minute.')}else say(r.status==403||r.status==404?'Publish failed ('+r.status+'). Your token can read but not write. In GitHub, edit the token and set Contents to Read and write, then click Publish again.':'Publish failed ('+r.status+').')}
 cfg.repo&&cfg.token?load():login();
 </script></body></html>
