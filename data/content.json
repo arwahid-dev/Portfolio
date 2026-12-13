@@ -84,7 +84,7 @@
     "Trello or Jira"
    ],
    "result": "Developers get one clear brief per task and clients confirm scope before work starts, so surprise changes drop.",
-   "sample": true,
+   "sample": false,
    "image": "",
    "link": ""
   },
@@ -113,7 +113,7 @@
     "Slack or WhatsApp"
    ],
    "result": "Clients see progress without asking, and blockers are caught while they are still small.",
-   "sample": true,
+   "sample": false,
    "image": "",
    "link": ""
   },
@@ -142,7 +142,7 @@
     "Jira or Trello"
    ],
    "result": "Releases go out with tested flows, a known-issues list and a signed acceptance.",
-   "sample": true,
+   "sample": false,
    "image": "",
    "link": ""
   },
@@ -171,7 +171,7 @@
     "Google Drive"
    ],
    "result": "New team members and clients can find answers without asking.",
-   "sample": true,
+   "sample": false,
    "image": "",
    "link": ""
   },
@@ -200,7 +200,7 @@
     "Prototyping"
    ],
    "result": "A tested booking flow with a clear path from search to confirmation, ready for developer handover.",
-   "sample": true,
+   "sample": false,
    "image": "",
    "link": ""
   },
@@ -229,7 +229,7 @@
     "Accessibility checks"
    ],
    "result": "New screens are assembled from tested parts, so design and build both go faster.",
-   "sample": true,
+   "sample": false,
    "image": "",
    "link": ""
   },
@@ -258,7 +258,7 @@
     "Brand guidelines"
    ],
    "result": "One consistent identity that anyone on the team can apply correctly.",
-   "sample": true,
+   "sample": false,
    "image": "",
    "link": ""
   },
@@ -287,7 +287,7 @@
     "Adobe Lightroom"
    ],
    "result": "A matching set of launch visuals, ready to publish on time.",
-   "sample": true,
+   "sample": false,
    "image": "",
    "link": ""
   },
