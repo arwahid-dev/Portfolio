@@ -16,7 +16,7 @@
   "facebook": "",
   "instagram": "",
   "available": "Open to opportunities",
-  "phone": "123456789",
+  "phone": "+8801811795065",
   "resume": ""
  },
  "stats": [
@@ -116,7 +116,8 @@
    "result": "Clients see progress without asking, and blockers are caught while they are still small.",
    "image": "",
    "link": "",
-   "status": "Done"
+   "status": "Done",
+   "hidden": true
   },
   {
    "title": "API Integration Test Plan",
@@ -145,7 +146,8 @@
    "result": "Releases go out with tested flows, a known-issues list and a signed acceptance.",
    "image": "",
    "link": "",
-   "status": "Done"
+   "status": "Done",
+   "hidden": true
   },
   {
    "title": "Documentation and Handover Hub",
@@ -174,7 +176,7 @@
    "result": "New team members and clients can find answers without asking.",
    "image": "",
    "link": "",
-   "status": "Done"
+   "status": "Ongoing"
   },
   {
    "title": "Hospital Appointment App, UX Case Study",
@@ -206,37 +208,8 @@
    "status": "Done"
   },
   {
-   "title": "Admin Dashboard UI Kit",
-   "type": "UI/UX",
-   "year": "2025",
-   "role": "UI and design system",
-   "summary": "A reusable set of components for dashboards, tables and forms.",
-   "problem": "Every new admin screen was designed from scratch, so screens looked different and took longer to build.",
-   "process": [
-    "Audit common screens and pick the repeated parts",
-    "Define colors, type scale and spacing",
-    "Design buttons, forms, tables, charts and empty states",
-    "Write usage notes so developers build them the same way"
-   ],
-   "deliverables": [
-    "Color and type tokens",
-    "Component library",
-    "Page templates",
-    "Usage guidelines"
-   ],
-   "tools": [
-    "Design system",
-    "Component design",
-    "Accessibility checks"
-   ],
-   "result": "New screens are assembled from tested parts, so design and build both go faster.",
-   "image": "",
-   "link": "",
-   "status": "Done"
-  },
-  {
    "title": "Tech Startup Brand Identity",
-   "type": "Graphics",
+   "type": "UI/UX",
    "year": "2025",
    "role": "Brand and graphic design",
    "summary": "A full identity kit: logo, colors, type, and templates a team can use on its own.",
@@ -346,6 +319,35 @@
    "image": "",
    "link": "",
    "status": "Done"
+  },
+  {
+   "title": "Admin Dashboard UI Kit",
+   "type": "UI/UX",
+   "year": "2024",
+   "role": "UI and design system",
+   "summary": "A reusable set of components for dashboards, tables and forms.",
+   "problem": "Every new admin screen was designed from scratch, so screens looked different and took longer to build.",
+   "process": [
+    "Audit common screens and pick the repeated parts",
+    "Define colors, type scale and spacing",
+    "Design buttons, forms, tables, charts and empty states",
+    "Write usage notes so developers build them the same way"
+   ],
+   "deliverables": [
+    "Color and type tokens",
+    "Component library",
+    "Page templates",
+    "Usage guidelines"
+   ],
+   "tools": [
+    "Design system",
+    "Component design",
+    "Accessibility checks"
+   ],
+   "result": "New screens are assembled from tested parts, so design and build both go faster.",
+   "image": "",
+   "link": "",
+   "status": "Done"
   }
  ],
  "experience": [
@@ -431,5 +433,7 @@
   "API oversight",
   "Documentation"
  ],
- "hide": {}
+ "hide": {
+  "projects": false
+ }
 }
