@@ -1,35 +1,433 @@
 {
-"profile":{"name":"Abdur Rahman Wahid","role":"Software Operations Coordinator","roles":["Software Operations Coordinator","UI/UX Designer","Graphics Designer"],"tagline":"I turn client ideas into shipped software, and design the interfaces and brands around it.","about":"I sit between clients and developers. I turn requirements into clear technical tasks, keep an eye on backend work across databases, APIs and integrations, and hold timelines, testing and documentation together. I also design the interface and the brand, so what gets built looks as good as it works.","email":"arwahid012@gmail.com","location":"Chattogram, Bangladesh","photo":"assets/img/wahid.jpg","linkedin":"","github":"","facebook":"","instagram":"","behance":"","available":"Open to opportunities"},
-"stats":[{"n":80,"l":"hours of UX training"},{"n":1,"l":"published research paper"},{"n":10,"l":"projects and case studies"},{"n":4,"l":"certificates"}],
-"services":[
-{"tag":"ops/","title":"Requirement to task","text":"Client briefs become developer-ready tickets with acceptance criteria."},
-{"tag":"backend/","title":"Backend oversight","text":"Databases, APIs and integrations tracked from design to release."},
-{"tag":"delivery/","title":"Delivery management","text":"Milestones, testing, risks and documentation kept on schedule."},
-{"tag":"design/","title":"UI/UX and graphics","text":"Interfaces, design systems, logos and campaign visuals."}],
-"projects":[
-{"title":"Requirement-to-Ticket Workflow","type":"Operations","year":"2026","role":"Process design and documentation","summary":"A repeatable way to turn a client message into developer-ready tasks.","problem":"Client requests arrive as chats, calls and voice notes. Developers start with missing details, and rework follows.","process":["Collect every request in one intake form: goal, users, deadline, references","Split it into epics, user stories and tasks","Write acceptance criteria for each task in plain language","Review with the client, then hand over to developers with a checklist"],"deliverables":["Intake form template","Ticket and acceptance-criteria templates","Client sign-off sheet","Developer handover checklist"],"tools":["Google Forms","Notion or Docs","Trello or Jira"],"result":"Developers get one clear brief per task and clients confirm scope before work starts, so surprise changes drop.","sample":true,"image":"","link":""},
-{"title":"Sprint and Milestone Tracker","type":"Operations","year":"2026","role":"Project coordination","summary":"A weekly delivery system that shows what is done, blocked and at risk.","problem":"Without one source of truth, clients ask for updates and developers lose time reporting status.","process":["Break the project into milestones with owners and dates","Run a short weekly check-in and update the board","Log risks and blockers with an owner and a fix date","Send the client a one-page status report every week"],"deliverables":["Milestone plan","Kanban board setup","Weekly status report template","Risk and blocker log"],"tools":["Trello or Jira","Google Sheets","Slack or WhatsApp"],"result":"Clients see progress without asking, and blockers are caught while they are still small.","sample":true,"image":"","link":""},
-{"title":"API Integration Test Plan","type":"Operations","year":"2026","role":"QA coordination","summary":"A test plan and checklist for third-party integrations such as payment and SMS.","problem":"Integrations often fail in edge cases that nobody wrote down, and bugs reach the client first.","process":["List every integration flow, including failure cases","Write test cases with expected results","Track bugs with steps to reproduce and severity","Run user acceptance testing with the client and collect sign-off"],"deliverables":["Test case sheet","Bug report template","UAT sign-off form","Release checklist"],"tools":["Postman","Google Sheets","Jira or Trello"],"result":"Releases go out with tested flows, a known-issues list and a signed acceptance.","sample":true,"image":"","link":""},
-{"title":"Documentation and Handover Hub","type":"Operations","year":"2026","role":"Documentation lead","summary":"One place for requirements, API notes, release notes and client handover.","problem":"When a developer leaves or a client asks how something works, the answers are scattered across chats.","process":["Create a standard folder and naming structure","Write a short requirements document for every project","Keep an API and database notes page current","Publish release notes and a handover pack at launch"],"deliverables":["Requirements document template","API and database notes page","Release notes template","Client handover pack"],"tools":["Notion or Docs","Markdown","Google Drive"],"result":"New team members and clients can find answers without asking.","sample":true,"image":"","link":""},
-{"title":"Hospital Appointment App, UX Case Study","type":"UI/UX","year":"2025","role":"UX research and UI design","summary":"A booking flow that lets patients find a doctor and confirm a slot in a few taps.","problem":"Patients call to book, wait on hold and miss slots. Front desks juggle calls and paper registers.","process":["Interview patients and front-desk staff to find pain points","Map the booking journey and write personas","Sketch wireframes, then build a clickable prototype","Test with five users and fix the biggest problems first"],"deliverables":["User journey map","Low and high fidelity wireframes","Clickable prototype","Usability test report"],"tools":["UX research","Wireframing","Prototyping"],"result":"A tested booking flow with a clear path from search to confirmation, ready for developer handover.","sample":true,"image":"","link":""},
-{"title":"Admin Dashboard UI Kit","type":"UI/UX","year":"2025","role":"UI and design system","summary":"A reusable set of components for dashboards, tables and forms.","problem":"Every new admin screen was designed from scratch, so screens looked different and took longer to build.","process":["Audit common screens and pick the repeated parts","Define colors, type scale and spacing","Design buttons, forms, tables, charts and empty states","Write usage notes so developers build them the same way"],"deliverables":["Color and type tokens","Component library","Page templates","Usage guidelines"],"tools":["Design system","Component design","Accessibility checks"],"result":"New screens are assembled from tested parts, so design and build both go faster.","sample":true,"image":"","link":""},
-{"title":"Tech Startup Brand Identity","type":"Graphics","year":"2025","role":"Brand and graphic design","summary":"A full identity kit: logo, colors, type, and templates a team can use on its own.","problem":"A young software company had no consistent look, so every post and document looked different.","process":["Define the brand personality and audience","Sketch and refine logo directions","Build the palette, type pairing and icon style","Document it in a short brand guideline"],"deliverables":["Logo set","Color and type guide","Business card and letterhead","Social profile and cover templates"],"tools":["Adobe Illustrator","Adobe Photoshop","Brand guidelines"],"result":"One consistent identity that anyone on the team can apply correctly.","sample":true,"image":"","link":""},
-{"title":"Social Media Campaign Pack","type":"Graphics","year":"2025","role":"Graphic and motion design","summary":"Posters, brochures and short motion clips for a product launch.","problem":"A launch needs many visuals in different sizes, delivered on a deadline, in one consistent style.","process":["Agree the message and a one-page creative brief","Design a master layout and a set of reusable templates","Produce posters, brochure pages and social graphics","Animate key posts and export for each platform"],"deliverables":["Poster and brochure designs","Social post templates","Short motion clips","Export pack for each platform"],"tools":["Adobe Photoshop","Adobe After Effects","Adobe Lightroom"],"result":"A matching set of launch visuals, ready to publish on time.","sample":true,"image":"","link":""},
-{"title":"Early-Stage Hearing Loss Prediction","type":"Research","year":"2026","role":"Thesis researcher","summary":"BSc thesis on predicting early-stage hearing loss from behavioral and lifestyle survey data using machine learning.","problem":"Hearing loss is often found late. Survey answers about daily habits might point to risk earlier.","process":["Frame the prediction problem","Prepare and clean the survey data","Train and compare machine learning models","Evaluate how well they predict early-stage risk"],"deliverables":["Thesis report","Trained models","Evaluation results"],"tools":["Python","Machine learning"],"result":"Completed as the BSc thesis at East Delta University.","sample":false,"image":"","link":""},
-{"title":"Secure Deepfake Audio Detection","type":"Research","year":"2025","role":"Co-author","summary":"A soft-voting ensemble of PGD-hardened ResNet and CNN models for detecting deepfake audio.","problem":"Deepfake audio detectors can be fooled by small adversarial changes to the sound.","process":["Train ResNet and CNN detectors","Harden them with PGD adversarial training","Combine them with soft voting","Evaluate accuracy and F1 under attack"],"deliverables":["Published paper","Ensemble model","Evaluation results"],"tools":["Python","Deep learning","Adversarial training"],"result":"89.00% accuracy and 90.04% F1-score. Presented at IDAA 2025 and published by Atlantis Press, pages 932 to 946.","sample":false,"image":"","link":""}],
-"experience":[
-{"org":"ASH Devs","title":"Software Operations Coordinator","period":"Oct 2026 to present","text":"Coordinate client requirements and turn them into technical tasks for developers. Monitor backend development including databases, APIs and integrations. Manage timelines, milestones, testing and documentation. Support growth through lead research, portfolio development and marketing planning."},
-{"org":"Requin BD","title":"Graphics Design Executive","period":"Jun 2025 to Feb 2026","text":"Created logos, posters, brochures and social media graphics. Built branding materials that strengthened the company's visual identity, working with developers and marketing teams to deliver on deadline."}],
-"achievements":[
-{"tag":"Research","title":"Deepfake audio detection paper","text":"Co-authored a soft-voting ensemble of PGD-hardened ResNet and CNN models: 89.00% accuracy, 90.04% F1. Presented at IDAA 2025, Daffodil International University. Atlantis Press, pp. 932 to 946."},
-{"tag":"Training","title":"UX Design training, 80 hours","text":"Completed by IICT, CUET under the EDGE Project, Bangladesh Computer Council (Nov 2024 to Jan 2025)."},
-{"tag":"Leadership","title":"Certificate of Excellence","text":"International Global Youth Program by Shishu Ullash Organization: environmental policy, green education, leadership and communication."},
-{"tag":"Internship","title":"Graphic Design Internship","text":"Requin BD, Jun to Oct 2025."},
-{"tag":"Community","title":"Volunteer for Bangladesh","text":"2020 to 2022. Joined awareness campaigns and ran Shobar Jonno Shikkha, free education for 10 children."}],
-"certificates":[
-{"title":"IDAA 2025 Paper Presentation","issuer":"Daffodil International University","image":"assets/certs/paper.jpg"},
-{"title":"UX Design Training, 80 hours","issuer":"IICT CUET, EDGE Project","image":"assets/certs/uiux.jpg"},
-{"title":"Certificate of Excellence","issuer":"Shishu Ullash Organization","image":"assets/certs/excellence.jpg"},
-{"title":"Graphic Design Internship","issuer":"Requin BD","image":"assets/certs/internship.jpg"}],
-"skills":["C","C++","Java","JavaScript","HTML5","CSS","jQuery","SQL","UI/UX","Photoshop","Illustrator","After Effects","Lightroom","Video editing","Photography","Project coordination","API oversight","Documentation"]
+ "profile": {
+  "name": "Abdur Rahman Wahid",
+  "role": "Software Operations Coordinator",
+  "roles": [
+   "Software Operations Coordinator",
+   "UI/UX Designer",
+   "Graphics Designer"
+  ],
+  "tagline": "I turn client ideas into shipped software, and design the interfaces and brands around it.",
+  "about": "I sit between clients and developers. I turn requirements into clear technical tasks, keep an eye on backend work across databases, APIs and integrations, and hold timelines, testing and documentation together. I also design the interface and the brand, so what gets built looks as good as it works.",
+  "email": "arwahid012@gmail.com",
+  "location": "Chattogram, Bangladesh",
+  "photo": "assets/img/wahid.jpg",
+  "linkedin": "",
+  "facebook": "",
+  "instagram": "",
+  "available": "Open to opportunities",
+  "phone": "123456789"
+ },
+ "stats": [
+  {
+   "n": 80,
+   "l": "hours of UX training"
+  },
+  {
+   "n": 1,
+   "l": "published research paper"
+  },
+  {
+   "n": 10,
+   "l": "projects and case studies"
+  },
+  {
+   "n": 4,
+   "l": "certificates"
+  }
+ ],
+ "services": [
+  {
+   "tag": "ops/",
+   "title": "Requirement to task",
+   "text": "Client briefs become developer-ready tickets with acceptance criteria."
+  },
+  {
+   "tag": "backend/",
+   "title": "Backend oversight",
+   "text": "Databases, APIs and integrations tracked from design to release."
+  },
+  {
+   "tag": "delivery/",
+   "title": "Delivery management",
+   "text": "Milestones, testing, risks and documentation kept on schedule."
+  },
+  {
+   "tag": "design/",
+   "title": "UI/UX and graphics",
+   "text": "Interfaces, design systems, logos and campaign visuals."
+  }
+ ],
+ "projects": [
+  {
+   "title": "Requirement-to-Ticket Workflow",
+   "type": "Operations",
+   "year": "2026",
+   "role": "Process design and documentation",
+   "summary": "A repeatable way to turn a client message into developer-ready tasks.",
+   "problem": "Client requests arrive as chats, calls and voice notes. Developers start with missing details, and rework follows.",
+   "process": [
+    "Collect every request in one intake form: goal, users, deadline, references",
+    "Split it into epics, user stories and tasks",
+    "Write acceptance criteria for each task in plain language",
+    "Review with the client, then hand over to developers with a checklist"
+   ],
+   "deliverables": [
+    "Intake form template",
+    "Ticket and acceptance-criteria templates",
+    "Client sign-off sheet",
+    "Developer handover checklist"
+   ],
+   "tools": [
+    "Google Forms",
+    "Notion or Docs",
+    "Trello or Jira"
+   ],
+   "result": "Developers get one clear brief per task and clients confirm scope before work starts, so surprise changes drop.",
+   "sample": true,
+   "image": "",
+   "link": ""
+  },
+  {
+   "title": "Sprint and Milestone Tracker",
+   "type": "Operations",
+   "year": "2026",
+   "role": "Project coordination",
+   "summary": "A weekly delivery system that shows what is done, blocked and at risk.",
+   "problem": "Without one source of truth, clients ask for updates and developers lose time reporting status.",
+   "process": [
+    "Break the project into milestones with owners and dates",
+    "Run a short weekly check-in and update the board",
+    "Log risks and blockers with an owner and a fix date",
+    "Send the client a one-page status report every week"
+   ],
+   "deliverables": [
+    "Milestone plan",
+    "Kanban board setup",
+    "Weekly status report template",
+    "Risk and blocker log"
+   ],
+   "tools": [
+    "Trello or Jira",
+    "Google Sheets",
+    "Slack or WhatsApp"
+   ],
+   "result": "Clients see progress without asking, and blockers are caught while they are still small.",
+   "sample": true,
+   "image": "",
+   "link": ""
+  },
+  {
+   "title": "API Integration Test Plan",
+   "type": "Operations",
+   "year": "2026",
+   "role": "QA coordination",
+   "summary": "A test plan and checklist for third-party integrations such as payment and SMS.",
+   "problem": "Integrations often fail in edge cases that nobody wrote down, and bugs reach the client first.",
+   "process": [
+    "List every integration flow, including failure cases",
+    "Write test cases with expected results",
+    "Track bugs with steps to reproduce and severity",
+    "Run user acceptance testing with the client and collect sign-off"
+   ],
+   "deliverables": [
+    "Test case sheet",
+    "Bug report template",
+    "UAT sign-off form",
+    "Release checklist"
+   ],
+   "tools": [
+    "Postman",
+    "Google Sheets",
+    "Jira or Trello"
+   ],
+   "result": "Releases go out with tested flows, a known-issues list and a signed acceptance.",
+   "sample": true,
+   "image": "",
+   "link": ""
+  },
+  {
+   "title": "Documentation and Handover Hub",
+   "type": "Operations",
+   "year": "2026",
+   "role": "Documentation lead",
+   "summary": "One place for requirements, API notes, release notes and client handover.",
+   "problem": "When a developer leaves or a client asks how something works, the answers are scattered across chats.",
+   "process": [
+    "Create a standard folder and naming structure",
+    "Write a short requirements document for every project",
+    "Keep an API and database notes page current",
+    "Publish release notes and a handover pack at launch"
+   ],
+   "deliverables": [
+    "Requirements document template",
+    "API and database notes page",
+    "Release notes template",
+    "Client handover pack"
+   ],
+   "tools": [
+    "Notion or Docs",
+    "Markdown",
+    "Google Drive"
+   ],
+   "result": "New team members and clients can find answers without asking.",
+   "sample": true,
+   "image": "",
+   "link": ""
+  },
+  {
+   "title": "Hospital Appointment App, UX Case Study",
+   "type": "UI/UX",
+   "year": "2025",
+   "role": "UX research and UI design",
+   "summary": "A booking flow that lets patients find a doctor and confirm a slot in a few taps.",
+   "problem": "Patients call to book, wait on hold and miss slots. Front desks juggle calls and paper registers.",
+   "process": [
+    "Interview patients and front-desk staff to find pain points",
+    "Map the booking journey and write personas",
+    "Sketch wireframes, then build a clickable prototype",
+    "Test with five users and fix the biggest problems first"
+   ],
+   "deliverables": [
+    "User journey map",
+    "Low and high fidelity wireframes",
+    "Clickable prototype",
+    "Usability test report"
+   ],
+   "tools": [
+    "UX research",
+    "Wireframing",
+    "Prototyping"
+   ],
+   "result": "A tested booking flow with a clear path from search to confirmation, ready for developer handover.",
+   "sample": true,
+   "image": "",
+   "link": ""
+  },
+  {
+   "title": "Admin Dashboard UI Kit",
+   "type": "UI/UX",
+   "year": "2025",
+   "role": "UI and design system",
+   "summary": "A reusable set of components for dashboards, tables and forms.",
+   "problem": "Every new admin screen was designed from scratch, so screens looked different and took longer to build.",
+   "process": [
+    "Audit common screens and pick the repeated parts",
+    "Define colors, type scale and spacing",
+    "Design buttons, forms, tables, charts and empty states",
+    "Write usage notes so developers build them the same way"
+   ],
+   "deliverables": [
+    "Color and type tokens",
+    "Component library",
+    "Page templates",
+    "Usage guidelines"
+   ],
+   "tools": [
+    "Design system",
+    "Component design",
+    "Accessibility checks"
+   ],
+   "result": "New screens are assembled from tested parts, so design and build both go faster.",
+   "sample": true,
+   "image": "",
+   "link": ""
+  },
+  {
+   "title": "Tech Startup Brand Identity",
+   "type": "Graphics",
+   "year": "2025",
+   "role": "Brand and graphic design",
+   "summary": "A full identity kit: logo, colors, type, and templates a team can use on its own.",
+   "problem": "A young software company had no consistent look, so every post and document looked different.",
+   "process": [
+    "Define the brand personality and audience",
+    "Sketch and refine logo directions",
+    "Build the palette, type pairing and icon style",
+    "Document it in a short brand guideline"
+   ],
+   "deliverables": [
+    "Logo set",
+    "Color and type guide",
+    "Business card and letterhead",
+    "Social profile and cover templates"
+   ],
+   "tools": [
+    "Adobe Illustrator",
+    "Adobe Photoshop",
+    "Brand guidelines"
+   ],
+   "result": "One consistent identity that anyone on the team can apply correctly.",
+   "sample": true,
+   "image": "",
+   "link": ""
+  },
+  {
+   "title": "Social Media Campaign Pack",
+   "type": "Graphics",
+   "year": "2025",
+   "role": "Graphic and motion design",
+   "summary": "Posters, brochures and short motion clips for a product launch.",
+   "problem": "A launch needs many visuals in different sizes, delivered on a deadline, in one consistent style.",
+   "process": [
+    "Agree the message and a one-page creative brief",
+    "Design a master layout and a set of reusable templates",
+    "Produce posters, brochure pages and social graphics",
+    "Animate key posts and export for each platform"
+   ],
+   "deliverables": [
+    "Poster and brochure designs",
+    "Social post templates",
+    "Short motion clips",
+    "Export pack for each platform"
+   ],
+   "tools": [
+    "Adobe Photoshop",
+    "Adobe After Effects",
+    "Adobe Lightroom"
+   ],
+   "result": "A matching set of launch visuals, ready to publish on time.",
+   "sample": true,
+   "image": "",
+   "link": ""
+  },
+  {
+   "title": "Early-Stage Hearing Loss Prediction",
+   "type": "Research",
+   "year": "2026",
+   "role": "Thesis researcher",
+   "summary": "BSc thesis on predicting early-stage hearing loss from behavioral and lifestyle survey data using machine learning.",
+   "problem": "Hearing loss is often found late. Survey answers about daily habits might point to risk earlier.",
+   "process": [
+    "Frame the prediction problem",
+    "Prepare and clean the survey data",
+    "Train and compare machine learning models",
+    "Evaluate how well they predict early-stage risk"
+   ],
+   "deliverables": [
+    "Thesis report",
+    "Trained models",
+    "Evaluation results"
+   ],
+   "tools": [
+    "Python",
+    "Machine learning"
+   ],
+   "result": "Completed as the BSc thesis at East Delta University.",
+   "sample": false,
+   "image": "",
+   "link": ""
+  },
+  {
+   "title": "Secure Deepfake Audio Detection",
+   "type": "Research",
+   "year": "2025",
+   "role": "Co-author",
+   "summary": "A soft-voting ensemble of PGD-hardened ResNet and CNN models for detecting deepfake audio.",
+   "problem": "Deepfake audio detectors can be fooled by small adversarial changes to the sound.",
+   "process": [
+    "Train ResNet and CNN detectors",
+    "Harden them with PGD adversarial training",
+    "Combine them with soft voting",
+    "Evaluate accuracy and F1 under attack"
+   ],
+   "deliverables": [
+    "Published paper",
+    "Ensemble model",
+    "Evaluation results"
+   ],
+   "tools": [
+    "Python",
+    "Deep learning",
+    "Adversarial training"
+   ],
+   "result": "89.00% accuracy and 90.04% F1-score. Presented at IDAA 2025 and published by Atlantis Press, pages 932 to 946.",
+   "sample": false,
+   "image": "",
+   "link": ""
+  }
+ ],
+ "experience": [
+  {
+   "org": "ASH Devs",
+   "title": "Software Operations Coordinator",
+   "period": "Oct 2026 to present",
+   "text": "Coordinate client requirements and turn them into technical tasks for developers. Monitor backend development including databases, APIs and integrations. Manage timelines, milestones, testing and documentation. Support growth through lead research, portfolio development and marketing planning."
+  },
+  {
+   "org": "Requin BD",
+   "title": "Graphics Design Executive",
+   "period": "Jun 2025 to Feb 2026",
+   "text": "Created logos, posters, brochures and social media graphics. Built branding materials that strengthened the company's visual identity, working with developers and marketing teams to deliver on deadline."
+  }
+ ],
+ "achievements": [
+  {
+   "tag": "Research",
+   "title": "Deepfake audio detection paper",
+   "text": "Co-authored a soft-voting ensemble of PGD-hardened ResNet and CNN models: 89.00% accuracy, 90.04% F1. Presented at IDAA 2025, Daffodil International University. Atlantis Press, pp. 932 to 946."
+  },
+  {
+   "tag": "Training",
+   "title": "UX Design training, 80 hours",
+   "text": "Completed by IICT, CUET under the EDGE Project, Bangladesh Computer Council (Nov 2024 to Jan 2025)."
+  },
+  {
+   "tag": "Leadership",
+   "title": "Certificate of Excellence",
+   "text": "International Global Youth Program by Shishu Ullash Organization: environmental policy, green education, leadership and communication."
+  },
+  {
+   "tag": "Internship",
+   "title": "Graphic Design Internship",
+   "text": "Requin BD, Jun to Oct 2025."
+  },
+  {
+   "tag": "Community",
+   "title": "Volunteer for Bangladesh",
+   "text": "2020 to 2022. Joined awareness campaigns and ran Shobar Jonno Shikkha, free education for 10 children."
+  }
+ ],
+ "certificates": [
+  {
+   "title": "IDAA 2025 Paper Presentation",
+   "issuer": "Daffodil International University",
+   "image": "assets/certs/paper.jpg"
+  },
+  {
+   "title": "UX Design Training, 80 hours",
+   "issuer": "IICT CUET, EDGE Project",
+   "image": "assets/certs/uiux.jpg"
+  },
+  {
+   "title": "Certificate of Excellence",
+   "issuer": "Shishu Ullash Organization",
+   "image": "assets/certs/excellence.jpg"
+  },
+  {
+   "title": "Graphic Design Internship",
+   "issuer": "Requin BD",
+   "image": "assets/certs/internship.jpg"
+  }
+ ],
+ "skills": [
+  "C",
+  "C++",
+  "Java",
+  "JavaScript",
+  "HTML5",
+  "CSS",
+  "jQuery",
+  "SQL",
+  "UI/UX",
+  "Photoshop",
+  "Illustrator",
+  "After Effects",
+  "Lightroom",
+  "Video editing",
+  "Photography",
+  "Project coordination",
+  "API oversight",
+  "Documentation"
+ ]
 }

@@ -8,7 +8,8 @@ const sp=s=>String(s).split(' ').map(w=>`<span class="wd">${ch(w)}</span>`).join
 const L=a=>(a||[]).map(x=>`<li>${E(x)}</li>`).join(''),CH=a=>(a||[]).map(x=>`<span>${E(x)}</span>`).join('');
 const R=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(hover:none)').matches;
 const roles=(p.roles&&p.roles.length?p.roles:[p.role]),ringTxt=roles.join(' ✦ ').toUpperCase()+' ✦ ';
-const soc=[['GitHub','github','gh'],['LinkedIn','linkedin','in'],['Facebook','facebook','f'],['Instagram','instagram','ig'],['Behance','behance','Be']].filter(([,k])=>p[k]);
+const ic={facebook:'<path d="M13.5 21v-7.5h2.5l.5-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.2v3h2.5V21z"/>',instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2"/>',linkedin:'<path d="M5 9h3.4v10H5zM6.7 4.2a2 2 0 110 4 2 2 0 010-4zM10.6 9h3.2v1.4c.5-.9 1.7-1.7 3.4-1.7 3.4 0 4 2.2 4 5.1V19h-3.4v-4.4c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3.4z"/>'};
+const soc=['facebook','instagram','linkedin'];
 const types=['All',...new Set(d.projects.map(x=>x.type))],[f1,...fr]=p.name.split(' ');const first=p.name.split(' ').slice(0,2).join(' '),last=p.name.split(' ').slice(2).join(' ')||'';
 const stops='<stop offset="0" stop-color="#29E0FF"/><stop offset=".35" stop-color="#7C6CFF"/><stop offset=".7" stop-color="#FF4FD8"/><stop offset="1" stop-color="#29E0FF"/>';
 $('#app').innerHTML=`
@@ -34,12 +35,12 @@ $('#app').innerHTML=`
 <div class="mq"><div>${[...d.skills,...d.skills].map(s=>`<span>${E(s)}</span>`).join('')}</div></div><div class="mq"><div>${[...d.skills].reverse().concat([...d.skills].reverse()).map(s=>`<span>${E(s)}</span>`).join('')}</div></div>
 <section id="contact"><div class="fg"><div><p class="lbl">// contact</p><h2>${sp('Have a project in mind?')}</h2><div class="em"><a href="mailto:${E(p.email)}">${E(p.email)}</a><button id="cpb">Copy email</button></div><p style="margin-top:14px;color:var(--m)">${E(p.location)} · <span id="clk"></span> local time</p><span class="st"><i class="dot"></i>${E(p.available)}</span></div>
 <form id="cf"><input name="n" placeholder="Your name" required aria-label="Your name"><input name="e" type="email" placeholder="Your email" required aria-label="Your email"><textarea name="m" placeholder="What do you want to build?" required aria-label="Message"></textarea><button class="btn">Send message</button></form></div></section>
-<footer><div class="fc"><div class="fcols"><div><a class="logo" href="#">&lt;${E(f1)}/&gt;</a><span class="sb">${E(p.role)}, ${E(p.location)}</span><span>${E(p.tagline)}</span></div>
-<div><h4>Quick links</h4><div class="two"><a href="#">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#path">Experience</a><a href="#rec">Recognition</a><a href="#cert">Certificates</a><a href="#contact">Contact</a></div></div>
-<div><h4>Contact</h4><a href="mailto:${E(p.email)}">${E(p.email)}</a><span>${E(p.location)}</span><span>${E(p.available)}</span></div>
-<div><h4>Follow</h4><div class="soc">${soc.length?soc.map(([n,k,a])=>`<a href="${E(p[k])}" target="_blank" rel="noopener" aria-label="${n}">${a}</a>`).join(''):'<span>Links coming soon</span>'}</div><h4 style="margin-top:22px">Services</h4>${d.services.map(x=>`<span>${E(x.title)}</span>`).join('')}</div></div>
-<div class="fb2"><span>© 2026 ${E(p.name)}. All rights reserved.</span><span>Built with HTML, CSS, GSAP and Three.js</span><button id="top">Back to top ↑</button></div>
-<div class="wm" aria-hidden="true"><span>${E(first)}</span> <span>${E(last)}</span></div></div></footer>`;
+<footer><div class="fc2"><div class="tb"><i></i><i></i><i></i><span>~/${E((last||f1).toLowerCase())}/contact</span></div>
+<div class="fcols"><div><a class="logo" href="#">&lt;${E(last||f1)}/&gt;</a><span class="sb">${E(p.role)}</span><span>${E(p.tagline)}</span></div>
+<div><h4>$ contact --info</h4><a href="mailto:${E(p.email)}"><b>mail</b>${E(p.email)}</a>${p.phone?`<a href="tel:${E(String(p.phone).replace(/[^\d+]/g,''))}"><b>tel</b>${E(p.phone)}</a>`:''}<span><b>loc</b>${E(p.location)}</span></div>
+<div><h4>$ follow --me</h4><div class="soc">${soc.map(k=>`<a ${p[k]?`href="${E(p[k])}" target="_blank" rel="noopener"`:'aria-disabled="true" class="off"'} aria-label="${k}"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">${ic[k]}</svg></a>`).join('')}</div></div></div>
+<div class="fb2"><span>© 2026 ${E(p.name)}. All rights reserved.</span><span>Built with HTML, CSS, GSAP and Three.js</span><button id="top">Back to top ↑</button></div></div>
+<div class="wm" aria-hidden="true"><span>${E(first)}</span> <span>${E(last)}</span></div></footer>`;
 gsap.registerPlugin(ScrollTrigger);let LN;
 ScrollTrigger.config({ignoreMobileResize:true});if(!R&&!touch){LN=new Lenis();LN.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>LN.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 /* hero network canvas */

@@ -1,46 +1,63 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio admin</title>
-<style>body{font:15px/1.5 system-ui;background:#E8EDF4;color:#0A1A33;margin:0;padding:24px;max-width:900px;margin:auto}
-input,textarea{width:100%;padding:8px;border:1px solid #9ab;border-radius:8px;font:inherit;background:#fff}textarea{min-height:70px}
-.f{margin:10px 0}label{font-weight:600;display:block;margin-bottom:3px;text-transform:capitalize}
-fieldset,.it{border:1.5px solid #0A1A33;border-radius:12px;margin:12px 0;padding:12px}
-button{background:#2E52FF;color:#fff;border:0;border-radius:99px;padding:8px 18px;font:inherit;cursor:pointer;margin:4px 4px 4px 0}button.g{background:#0A1A33}button.r{background:#c0392b}
-#bar{position:sticky;top:0;background:#E8EDF4;padding:10px 0;z-index:5}#msg{font-weight:600}</style>
-<h1>Portfolio admin</h1><div id="app"></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Portfolio admin</title>
+<style>
+:root{--bg:#060A12;--p:#0D1424;--l:#1C2842;--t:#E6EDF7;--m:#8EA0C0;--c:#29E0FF;--v:#7C6CFF;--k:#FF4FD8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.w{max-width:880px;margin:auto;padding:0 16px 80px}h1{font-size:22px;margin:0}small{color:var(--m);display:block;margin:2px 0 6px}
+header{position:sticky;top:0;z-index:10;background:#060a12f5;border-bottom:1px solid var(--l);padding:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+button,.b{background:linear-gradient(90deg,var(--c),var(--v));color:#04101c;border:0;border-radius:99px;padding:9px 18px;font:600 14px inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.g,.b.g{background:none;color:var(--t);border:1px solid var(--l)}button.r{background:#c0392b;color:#fff}button.s{padding:5px 12px;font-size:13px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px}.tabs button{white-space:nowrap}
+input,textarea,select{width:100%;background:var(--p);border:1px solid var(--l);border-radius:10px;padding:10px;color:var(--t);font:inherit}input:focus,textarea:focus,select:focus{outline:0;border-color:var(--c)}
+input[type=checkbox]{width:auto;margin-right:8px}textarea{min-height:84px;resize:vertical}
+.f{margin:16px 0}label{display:block;font-weight:600;margin-bottom:2px}
+details.it{background:var(--p);border:1px solid var(--l);border-radius:14px;margin:12px 0;padding:6px 16px}details.it[open]{border-color:#29e0ff55}summary{cursor:pointer;font-weight:600;padding:10px 0}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px}
+.pv{max-width:160px;max-height:120px;border-radius:10px;margin:10px 0;border:1px solid var(--l);display:none}
+#msg{color:var(--c);font-size:13px}.card{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:20px;margin-top:24px}
+</style></head><body><div class="w" id="app"></div>
 <script>
-const $=s=>document.querySelector(s),app=$('#app');let C,sha,cfg=JSON.parse(localStorage.cfg||'{}'),tab;
+const $=s=>document.querySelector(s),app=$('#app'),el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e},clone=o=>JSON.parse(JSON.stringify(o));
+const TABS={profile:'Profile and contact',stats:'Numbers',services:'What I do',projects:'Projects',experience:'Experience',achievements:'Recognition',certificates:'Certificates',skills:'Skills'};
+const TH={profile:'Hero, about section and footer. Add your Facebook, Instagram and LinkedIn links here.',stats:'The counters in the about section.',services:'The four cards in "What I do".',projects:'Each project opens as a case study. Use the Sample project box to label practice work honestly.',experience:'The timeline in the Experience section.',achievements:'Expandable rows in Recognition.',certificates:'Certificate images open in a lightbox.',skills:'Scrolling skills strip and 3D section. One skill per line.'};
+const LB={name:'Full name',role:'Main job title',roles:'Roles around the photo ring',tagline:'Hero tagline',about:'About text',email:'Email',phone:'Phone number (shown in footer)',location:'Location',photo:'Your photo',linkedin:'LinkedIn profile link',facebook:'Facebook profile link',instagram:'Instagram profile link',available:'Availability text',n:'Number',l:'Label',tag:'Small tag',title:'Title',text:'Text',type:'Category',year:'Year',role_:'',summary:'Short summary',problem:'Problem',process:'My process steps',deliverables:'Deliverables',tools:'Tools and skills',result:'Outcome',sample:'Sample project (shows a "Sample project" label)',image:'Image',link:'Link',org:'Organization',period:'Period',issuer:'Issued by',skills:'Skills'};
+const HT={roles:'One per line. Shown in a ring around your photo and typed in the hero.',process:'One step per line.',deliverables:'One per line.',tools:'One per line.',photo:'Upload a new photo or paste a path.',phone:'Visitors can tap it to call.'};
+const LONG=new Set(['about','tagline','text','summary','problem','result']);
+const PT={name:'',role:'',roles:[],tagline:'',about:'',email:'',phone:'',location:'',photo:'',linkedin:'',facebook:'',instagram:'',available:''};
+const T={stats:{n:0,l:''},services:{tag:'',title:'',text:''},projects:{title:'',type:'Operations',year:'2026',role:'',summary:'',problem:'',process:[],deliverables:[],tools:[],result:'',sample:true,image:'',link:''},experience:{org:'',title:'',period:'',text:''},achievements:{tag:'',title:'',text:''},certificates:{title:'',issuer:'',image:''}};
+let C,cfg=JSON.parse(localStorage.cfg||'{}'),tab;
 const A=p=>`https://api.github.com/repos/${cfg.repo}/contents/${p}`,H=()=>({Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'});
-const b64=s=>btoa(unescape(encodeURIComponent(s)));
-const say=t=>{const m=$('#msg');if(m)m.textContent=t};
-function login(){app.innerHTML=`<p>Create a fine-grained GitHub token for this one repo with <b>Contents: Read and write</b>. It stays in this browser only.</p>
-<div class=f><label>Repository (user/repo)</label><input id=r value="${cfg.repo||''}"></div><div class=f><label>Branch</label><input id=b value="${cfg.branch||'main'}"></div>
-<div class=f><label>Token</label><input id=t type=password value="${cfg.token||''}"></div><button id=go>Sign in</button><p id=msg></p>`;
-$('#go').onclick=async()=>{cfg={repo:$('#r').value.trim(),branch:$('#b').value.trim(),token:$('#t').value.trim()};localStorage.cfg=JSON.stringify(cfg);await load()}}
-async function load(){const r=await fetch(A('data/content.json')+'?ref='+cfg.branch,{headers:H()});
-if(!r.ok){login();say('Sign-in failed ('+r.status+'). Check the repo name, branch and token.');return}
-const j=await r.json();sha=j.sha;C=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));tab=Object.keys(C)[0];shell()}
-function shell(){app.innerHTML=`<div id=bar>${Object.keys(C).map(k=>`<button class="${k==tab?'':'g'}" data-k=${k}>${k}</button>`).join('')}<br>
-<button id=pub>Publish to site</button><a href="../index.html?preview=1" target=_blank><button class=g>Preview draft</button></a><button class=g id=out>Sign out</button> <span id=msg></span></div><div id=ed></div>`;
-document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{tab=b.dataset.k;shell()});
-$('#out').onclick=()=>{localStorage.removeItem('cfg');cfg={};login()};$('#pub').onclick=publish;
-const w=document.createElement('div');build(w,C,tab);$('#ed').append(w)}
-const dirty=()=>localStorage.draft=JSON.stringify(C);
-const blank=o=>Array.isArray(o)?[]:typeof o=='object'&&o?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,blank(v)])):typeof o=='boolean'?false:typeof o=='number'?0:'';
-function build(box,P,k){const v=P[k],w=document.createElement('div');w.className='f';const l=document.createElement('label');l.textContent=k;
-if(Array.isArray(v)&&v.every(x=>typeof x=='object')&&v.length||Array.isArray(v)&&v.length==0&&0){
-const wrap=document.createElement('div');wrap.append(l);const draw=()=>{wrap.querySelectorAll('.it').forEach(e=>e.remove());v.forEach((it,i)=>{const d=document.createElement('div');d.className='it';
-Object.keys(it).forEach(kk=>build(d,it,kk));
-[['Up',()=>{if(i>0){[v[i-1],v[i]]=[v[i],v[i-1]];dirty();draw()}}],['Down',()=>{if(i<v.length-1){[v[i+1],v[i]]=[v[i],v[i+1]];dirty();draw()}}],['Delete',()=>{if(confirm('Delete this item?')){v.splice(i,1);dirty();draw()}}]].forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.className=n=='Delete'?'r':'g';b.onclick=f;d.append(b)});wrap.insertBefore(d,add)})};
-const add=document.createElement('button');add.textContent='Add item to '+k;add.onclick=()=>{v.push(blank(v[0]));dirty();draw()};wrap.append(add);draw();box.append(wrap);return}
-if(Array.isArray(v)){const i=document.createElement('input');i.value=v.join(', ');i.oninput=()=>{P[k]=i.value.split(',').map(s=>s.trim()).filter(Boolean);dirty()};w.append(l,i)}
-else if(typeof v=='boolean'){const i=document.createElement('input');i.type='checkbox';i.style.width='auto';i.checked=v;i.onchange=()=>{P[k]=i.checked;dirty()};l.append(' ',i);w.append(l)}
-else if(typeof v=='object'){const f=document.createElement('fieldset');f.append(Object.assign(document.createElement('legend'),{textContent:k}));Object.keys(v).forEach(kk=>build(f,v,kk));box.append(f);return}
-else{const long=String(v).length>70,i=document.createElement(long?'textarea':'input');i.value=v;i.oninput=()=>{P[k]=i.value;dirty()};w.append(l,i);
-if(/image|photo/.test(k)){const u=document.createElement('input');u.type='file';u.accept='image/*';u.onchange=async()=>{const f=u.files[0];if(!f)return;say('Uploading image...');const s=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f)});
+const b64=s=>btoa(unescape(encodeURIComponent(s))),say=t=>{const m=$('#msg');if(m)m.textContent=t};
+const mark=()=>{localStorage.draft=JSON.stringify(C);say('Unsaved changes. Click Publish to put them live.')};
+function login(msg){app.innerHTML=`<h1 style="margin:40px 0 8px">Portfolio admin</h1><p style="color:var(--m)">Sign in with your GitHub repository and a fine-grained token (Contents: Read and write). The token stays in this browser only.</p><div class="card"><div class="f"><label>Repository (username/repo)</label><input id="r" value="${cfg.repo||''}"></div><div class="f"><label>Branch</label><input id="b" value="${cfg.branch||'main'}"></div><div class="f"><label>Token</label><input id="t" type="password" value="${cfg.token||''}"></div><button id="go">Sign in</button> <span id="msg">${msg||''}</span></div>`;
+$('#go').onclick=async()=>{cfg={repo:$('#r').value.trim(),branch:$('#b').value.trim()||'main',token:$('#t').value.trim()};localStorage.cfg=JSON.stringify(cfg);await load()}}
+async function load(){let r;try{r=await fetch(A('data/content.json')+'?ref='+cfg.branch,{headers:H()})}catch(e){login('Network error.');return}
+if(!r.ok){login('Sign-in failed ('+r.status+'). Check repository, branch and token.');return}
+const j=await r.json();C=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
+const dr=localStorage.draft;if(dr&&confirm('You have unsaved changes from last time. Restore them?'))C=JSON.parse(dr);else localStorage.removeItem('draft');
+tab=Object.keys(TABS).find(k=>k in C)||Object.keys(C)[0];shell()}
+function shell(){app.innerHTML=`<header><div class="row"><h1>Portfolio admin</h1><div class="row"><button id="pub">Publish to site</button><a class="b g" href="../index.html?preview=1" target="_blank">Preview draft</a><button class="g" id="out">Sign out</button></div></div><div id="msg" style="margin-top:6px"></div><div class="tabs">${Object.keys(C).map(k=>`<button class="${k==tab?'':'g'} s" data-k="${k}">${TABS[k]||k}</button>`).join('')}</div></header><div id="ed"><h2 style="margin:24px 0 0">${TABS[tab]||tab}</h2><small>${TH[tab]||''}</small></div>`;
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{tab=b.dataset.k;shell()});$('#out').onclick=()=>{localStorage.removeItem('cfg');cfg={};login()};$('#pub').onclick=publish;
+const v=C[tab],box=$('#ed');
+if(Array.isArray(v)){if(T[tab])box.append(objList(v,T[tab]));else box.append(F(C,tab))}
+else{[...new Set([...(tab=='profile'?Object.keys(PT):[]),...Object.keys(v)])].forEach(k=>{if(!(k in v))v[k]=clone(PT[k]);box.append(F(v,k))})}}
+function objList(arr,tpl){const box=el('div'),draw=()=>{box.innerHTML='';arr.forEach((it,i)=>{const d=el('details','it');if(draw.open===i)d.open=true;const s=el('summary');s.textContent=(i+1)+'. '+(it.title||it.org||it.l||(it.n!==undefined?it.n:'')||'Untitled');d.append(s);
+[...new Set([...Object.keys(tpl),...Object.keys(it)])].forEach(k=>{if(!(k in it))it[k]=clone(tpl[k]);d.append(F(it,k))});
+const bar=el('div','bar2');[['Move up',()=>{if(i>0){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];draw.open=i-1;mark();draw()}}],['Move down',()=>{if(i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];draw.open=i+1;mark();draw()}}],['Delete',()=>{if(confirm('Delete this item?')){arr.splice(i,1);draw.open=-1;mark();draw()}}]].forEach(([n,f])=>{const b=el('button','s '+(n=='Delete'?'r':'g'));b.textContent=n;b.onclick=f;bar.append(b)});d.append(bar);box.append(d)});
+const a=el('button');a.textContent='+ Add new';a.onclick=()=>{arr.push(clone(tpl));draw.open=arr.length-1;mark();draw()};box.append(a)};draw();return box}
+function F(P,k){const v=P[k],w=el('div','f'),l=el('label');l.textContent=LB[k]||k;w.append(l);if(HT[k]){const h=el('small');h.textContent=HT[k];w.append(h)}
+if(typeof v==='boolean'){l.textContent='';const i=el('input');i.type='checkbox';i.checked=v;i.onchange=()=>{P[k]=i.checked;mark()};l.append(i,LB[k]||k);return w}
+if(Array.isArray(v)){const i=el('textarea');i.rows=Math.max(3,v.length+1);i.value=v.join('\n');i.oninput=()=>{P[k]=i.value.split('\n').map(s=>s.trim()).filter(Boolean);mark()};w.append(i);return w}
+if(k=='type'){const s=el('select');[...new Set(['Operations','UI/UX','Graphics','Research',v])].forEach(o=>{const op=el('option');op.textContent=o;s.append(op)});s.value=v;s.onchange=()=>{P[k]=s.value;mark()};w.append(s);return w}
+const i=el(LONG.has(k)||String(v).length>70?'textarea':'input'),num=typeof v==='number';if(num)i.type='number';i.value=v;i.oninput=()=>{P[k]=num?+i.value:i.value;mark()};
+if(/^(link|linkedin|facebook|instagram)$/.test(k))i.placeholder='https://...';w.append(i);
+if(/^(image|photo)$/.test(k)){const pv=el('img','pv'),sp=()=>{pv.style.display=i.value?'block':'none';pv.src=/^https?:/.test(i.value)?i.value:'../'+i.value};sp();i.addEventListener('input',sp);
+const u=el('input');u.type='file';u.accept='image/*';u.style.marginTop='8px';u.onchange=async()=>{const f=u.files[0];if(!f)return;say('Uploading image...');const s=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f)});
 const path='assets/uploads/'+Date.now()+'-'+f.name.replace(/[^\w.-]/g,'_'),r=await fetch(A(path),{method:'PUT',headers:H(),body:JSON.stringify({message:'Upload image',content:s,branch:cfg.branch})});
-if(r.ok){i.value=path;P[k]=path;dirty();say('Image uploaded. Publish to keep the link.')}else say('Upload failed ('+r.status+')')};w.append(u)}}
-box.append(w)}
-async function publish(){say('Publishing...');let r=await fetch(A('data/content.json')+'?ref='+cfg.branch,{headers:H()});sha=(await r.json()).sha;
+if(r.ok){i.value=path;P[k]=path;mark();say('Image uploaded. Click Publish to use it. The preview appears after the site rebuilds.')}else say('Upload failed ('+r.status+').')};w.append(pv,u)}
+return w}
+async function publish(){say('Publishing...');let r=await fetch(A('data/content.json')+'?ref='+cfg.branch,{headers:H()});if(!r.ok){say('Could not reach the repo ('+r.status+').');return}const sha=(await r.json()).sha;
 r=await fetch(A('data/content.json'),{method:'PUT',headers:H(),body:JSON.stringify({message:'Update portfolio content',content:b64(JSON.stringify(C,null,1)),sha,branch:cfg.branch})});
-if(r.ok){localStorage.removeItem('draft');say('Published. The live site updates in about a minute.')}else say('Publish failed ('+r.status+'). Check token permissions.')}
+if(r.ok){localStorage.removeItem('draft');say('Published. The live site updates in about a minute.')}else say('Publish failed ('+r.status+'). Check the token has Contents: Read and write.')}
 cfg.repo&&cfg.token?load():login();
-</script></html>
+</script></body></html>

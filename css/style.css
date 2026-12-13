@@ -113,3 +113,13 @@ footer{padding:0 clamp(12px,2vw,24px) clamp(12px,2vw,24px);background:none;borde
 .cw{position:relative;overflow:hidden;border-radius:14px}.cw img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}.ct:hover .cw img,.ct:focus-visible .cw img{transform:scale(1.07)}
 .cw:after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff3d,transparent);transform:skewX(-20deg);pointer-events:none}.ct:hover .cw:after{left:140%;transition:left .9s}
 .ct:hover img,.ct:focus-visible img{transform:none}
+/* terminal footer */
+.fc2{border:1px solid #29e0ff55;border-radius:14px;background:#070d1a;box-shadow:0 0 60px #29e0ff14;overflow:hidden}
+.tb{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#0d1627;border-bottom:1px solid var(--l);font:13px 'JetBrains Mono',monospace;color:var(--m)}.tb i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.tb i+i{background:#febc2e}.tb i+i+i{background:#28c840}.tb span{margin-left:10px}
+.fc2 .fcols{grid-template-columns:1.4fr 1.3fr 1fr;gap:34px;padding:clamp(24px,4vw,48px)}.fc2 .fcols h4{color:var(--k)}
+.fcols a b{display:inline-block;width:40px;color:var(--c);font:500 13px 'JetBrains Mono',monospace}.fcols span b{display:inline-block;width:40px;color:var(--c);font:500 13px 'JetBrains Mono',monospace}
+.fcols .soc a{width:50px;height:50px;border-radius:12px;background:#0d1627;border:1px solid #29e0ff55;color:var(--c)}.fcols .soc a:hover{background:var(--c);color:#04101c;box-shadow:0 0 24px #29e0ff77}.fcols .soc a.off{opacity:.4;cursor:default}.fcols .soc a.off:hover{background:#0d1627;color:var(--c);box-shadow:none;transform:none}
+.fc2 .fb2{margin:0;padding:16px clamp(24px,4vw,48px);border-top:1px solid var(--l);background:#0d1627}
+.wm{background:none;-webkit-text-stroke:1.4px #3b5fa8;margin:4vw 0 0;padding-bottom:.08em}
+@media(max-width:900px){.fc2 .fcols{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.fc2 .fcols{grid-template-columns:1fr}.wm{margin:26px 0 0;font-size:12vw;text-align:left}.fc2{border-radius:12px}}
