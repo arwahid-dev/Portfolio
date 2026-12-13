@@ -131,3 +131,4 @@ nav .rb{border:1px solid var(--c);color:var(--c);border-radius:99px;padding:6px 
 
 .hid{display:none!important}
 .pc.soon{cursor:default}.pc.soon:hover{transform:none;border-color:var(--l)}.soon-t{color:#fbbf24!important;animation:pl 2.2s ease-in-out infinite}@keyframes pl{50%{opacity:.45}}
+#about.nophoto{grid-template-columns:1fr}
