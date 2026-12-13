@@ -17,7 +17,7 @@
   "instagram": "",
   "available": "Open to opportunities",
   "phone": "123456789",
-  "resume": "assets/uploads/1797187236750-CV.pdf"
+  "resume": ""
  },
  "stats": [
   {
@@ -87,7 +87,7 @@
    "result": "Developers get one clear brief per task and clients confirm scope before work starts, so surprise changes drop.",
    "image": "",
    "link": "",
-   "status": "Ongoing"
+   "status": "Done"
   },
   {
    "title": "Sprint and Milestone Tracker",
@@ -393,7 +393,7 @@
   {
    "title": "IDAA 2025 Paper Presentation",
    "issuer": "Daffodil International University",
-   "image": "assets/uploads/1797186720236-Paper_ID__10478.jpg"
+   "image": "assets/certs/paper.jpg"
   },
   {
    "title": "UX Design Training, 80 hours",
@@ -430,5 +430,6 @@
   "Project coordination",
   "API oversight",
   "Documentation"
- ]
+ ],
+ "hide": {}
 }

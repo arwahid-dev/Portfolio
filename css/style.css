@@ -128,3 +128,6 @@ footer{padding:0 clamp(12px,2vw,24px) clamp(12px,2vw,24px);background:none;borde
 .tag.ongoing{border-color:#fbbf24;color:#fbbf24}.tag.ongoing:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fbbf24;margin-right:7px;animation:bk 1.4s infinite}
 nav .rb{border:1px solid var(--c);color:var(--c);border-radius:99px;padding:6px 16px}nav .rb:hover{background:var(--c);color:#04101c}
 @media(max-width:600px){nav .hm{display:none}nav .rb{padding:5px 12px}}
+
+.hid{display:none!important}
+.pc.soon{cursor:default}.pc.soon:hover{transform:none;border-color:var(--l)}.soon-t{color:#fbbf24!important;animation:pl 2.2s ease-in-out infinite}@keyframes pl{50%{opacity:.45}}
