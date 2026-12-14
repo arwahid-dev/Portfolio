@@ -16,9 +16,9 @@
   "facebook": "",
   "instagram": "",
   "available": "Open to opportunities",
-  "phone": "123456789",
-  "resume": "",
-  "github": "",
+  "phone": "+8801811795065",
+  "resume": "assets/uploads/1797264459527-CV.pdf",
+  "github": "https://github.com/arwahid-dev",
   "mapLink": "",
   "photoTags": [
    "C",
@@ -39,7 +39,7 @@
    "l": "published research paper"
   },
   {
-   "n": 10,
+   "n": 7,
    "l": "projects and case studies"
   },
   {
@@ -126,7 +126,8 @@
    "result": "Clients see progress without asking, and blockers are caught while they are still small.",
    "image": "",
    "link": "",
-   "status": "Done"
+   "status": "Done",
+   "hidden": true
   },
   {
    "title": "API Integration Test Plan",
@@ -155,7 +156,11 @@
    "result": "Releases go out with tested flows, a known-issues list and a signed acceptance.",
    "image": "",
    "link": "",
-   "status": "Done"
+   "status": "Ongoing",
+   "_h": {
+    "link": true,
+    "image": true
+   }
   },
   {
    "title": "Documentation and Handover Hub",
@@ -189,7 +194,7 @@
   {
    "title": "Hospital Appointment App, UX Case Study",
    "type": "UI/UX",
-   "year": "2025",
+   "year": "2024",
    "role": "UX research and UI design",
    "summary": "A booking flow that lets patients find a doctor and confirm a slot in a few taps.",
    "problem": "Patients call to book, wait on hold and miss slots. Front desks juggle calls and paper registers.",
@@ -213,7 +218,11 @@
    "result": "A tested booking flow with a clear path from search to confirmation, ready for developer handover.",
    "image": "",
    "link": "",
-   "status": "Done"
+   "status": "Done",
+   "_h": {
+    "link": true,
+    "image": true
+   }
   },
   {
    "title": "Admin Dashboard UI Kit",
@@ -242,7 +251,11 @@
    "result": "New screens are assembled from tested parts, so design and build both go faster.",
    "image": "",
    "link": "",
-   "status": "Done"
+   "status": "Done",
+   "_h": {
+    "image": true,
+    "link": true
+   }
   },
   {
    "title": "Tech Startup Brand Identity",
@@ -361,7 +374,7 @@
  "experience": [
   {
    "org": "ASH Devs",
-   "logo": "",
+   "logo": "assets/uploads/1797267766132-ASH_Devs_logo.jpeg",
    "title": "Software Operations Coordinator",
    "period": "Oct 2026 to present",
    "points": [
@@ -373,7 +386,7 @@
   },
   {
    "org": "Requin BD",
-   "logo": "",
+   "logo": "assets/uploads/1797267797912-1080.jpg",
    "title": "Graphics Design Executive",
    "period": "Jun 2025 to Feb 2026",
    "points": [
