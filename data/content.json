@@ -91,8 +91,8 @@
    ],
    "tools": [
     "Google Forms",
-    "Notion or Docs",
-    "Trello or Jira"
+    "Notion",
+    "Trello"
    ],
    "result": "Developers get one clear brief per task and clients confirm scope before work starts, so surprise changes drop.",
    "image": "",
@@ -151,7 +151,7 @@
    "tools": [
     "Postman",
     "Google Sheets",
-    "Jira or Trello"
+    "Jira"
    ],
    "result": "Releases go out with tested flows, a known-issues list and a signed acceptance.",
    "image": "",
@@ -279,8 +279,7 @@
    ],
    "tools": [
     "Adobe Illustrator",
-    "Adobe Photoshop",
-    "Brand guidelines"
+    "Adobe Photoshop"
    ],
    "result": "One consistent identity that anyone on the team can apply correctly.",
    "image": "",
