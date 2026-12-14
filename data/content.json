@@ -19,7 +19,13 @@
   "phone": "123456789",
   "resume": "",
   "github": "",
-  "mapLink": ""
+  "mapLink": "",
+  "photoTags": [
+   "C",
+   "C++",
+   "Java",
+   "JavaScript"
+  ]
  },
  "stats": [
   {
@@ -353,15 +359,27 @@
  "experience": [
   {
    "org": "ASH Devs",
+   "logo": "",
    "title": "Software Operations Coordinator",
    "period": "Oct 2026 to present",
-   "text": "Coordinate client requirements and turn them into technical tasks for developers. Monitor backend development including databases, APIs and integrations. Manage timelines, milestones, testing and documentation. Support growth through lead research, portfolio development and marketing planning."
+   "points": [
+    "Coordinate client requirements and turn them into technical tasks for developers.",
+    "Monitor backend development including databases, APIs and integrations.",
+    "Manage timelines, milestones, testing and documentation.",
+    "Support growth through lead research, portfolio development and marketing planning."
+   ]
   },
   {
    "org": "Requin BD",
+   "logo": "",
    "title": "Graphics Design Executive",
    "period": "Jun 2025 to Feb 2026",
-   "text": "Created logos, posters, brochures and social media graphics. Built branding materials that strengthened the company's visual identity, working with developers and marketing teams to deliver on deadline."
+   "points": [
+    "Created logos, posters, brochures and social media graphics.",
+    "Built branding materials that strengthened the company's visual identity.",
+    "Worked with developers and marketing teams on design requirements.",
+    "Delivered designs and promotional materials within deadlines."
+   ]
   }
  ],
  "achievements": [
