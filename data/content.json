@@ -124,8 +124,7 @@
    "result": "Clients see progress without asking, and blockers are caught while they are still small.",
    "image": "",
    "link": "",
-   "status": "Done",
-   "hidden": true
+   "status": "Done"
   },
   {
    "title": "API Integration Test Plan",
@@ -360,7 +359,7 @@
  "experience": [
   {
    "org": "ASH Devs",
-   "logo": "assets/uploads/1797257468525-ASH_Devs_logo.jpeg",
+   "logo": "",
    "title": "Software Operations Coordinator",
    "period": "Oct 2026 to present",
    "points": [
@@ -372,7 +371,7 @@
   },
   {
    "org": "Requin BD",
-   "logo": "assets/uploads/1797258018489-1080.jpg",
+   "logo": "",
    "title": "Graphics Design Executive",
    "period": "Jun 2025 to Feb 2026",
    "points": [

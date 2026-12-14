@@ -1,7 +1,7 @@
 (async()=>{
 const Q=new URLSearchParams(location.search);let d;
 try{d=Q.get('preview')&&localStorage.draft?JSON.parse(localStorage.draft):await(await fetch('data/content.json?'+Date.now())).json()}catch(e){document.body.textContent='Could not load content.';return}
-const API='';
+try{history.scrollRestoration='manual'}catch(e){}
 const p=d.profile,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const hd=d.hide||{};const cl=o=>{if(o&&o._h)for(const k in o._h)if(o._h[k]&&k!='status')o[k]=Array.isArray(o[k])?[]:'';return o};cl(d.profile);['stats','services','projects','experience','achievements','certificates'].forEach(k=>{d[k]=(d[k]||[]).filter(x=>!x.hidden).map(cl)});d.certificates=d.certificates.filter(c=>c.image);d.projects.sort((a,b)=>(parseInt(b.year)||0)-(parseInt(a.year)||0));const ptags=Array.isArray(p.photoTags)?p.photoTags:d.skills.slice(0,4);const mapHref=p.mapLink||'https://www.google.com/maps/search/'+encodeURIComponent(p.location||'');
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -50,13 +50,13 @@ $('#app').innerHTML=`
 gsap.registerPlugin(ScrollTrigger);let LN;
 ScrollTrigger.config({ignoreMobileResize:true});if(!R&&!touch){LN=new Lenis();LN.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>LN.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 /* hero network canvas */
-const cv=$('#hero canvas'),cx=cv.getContext('2d');let W,H,vis=true;const m={x:-999,y:-999};
+const cv=$('#hero canvas'),cx=cv.getContext('2d');let W,H,vis=true,intro=touch;const m={x:-999,y:-999};
 const rs=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight};rs();addEventListener('resize',rs);
 const mv=e=>{const t=e.touches?e.touches[0]:e,b=cv.getBoundingClientRect();m.x=t.clientX-b.left;m.y=t.clientY-b.top};
 addEventListener('mousemove',mv);addEventListener('touchmove',mv,{passive:true});addEventListener('touchstart',mv,{passive:true});
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
 const P=Array.from({length:touch?30:Math.min(60,Math.floor(innerWidth/16)+16)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,c:Math.random()<.5?'#29E0FF':'#7C6CFF'}));
-(function f(){requestAnimationFrame(f);if(!vis)return;cx.clearRect(0,0,W,H);P.forEach((a,i)=>{a.x+=a.vx*(R?.4:1);a.y+=a.vy*(R?.4:1);if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+(function f(){requestAnimationFrame(f);if(!vis||intro)return;cx.clearRect(0,0,W,H);P.forEach((a,i)=>{a.x+=a.vx*(R?.4:1);a.y+=a.vy*(R?.4:1);if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
 const dx=a.x-m.x,dy=a.y-m.y,dd=Math.hypot(dx,dy)||1;if(dd<150){a.x+=dx/dd*1.8;a.y+=dy/dd*1.8}
 cx.fillStyle=a.c;cx.beginPath();cx.arc(a.x,a.y,2,0,7);cx.fill();
 for(let j=i+1;j<P.length;j++){const b=P[j],l=Math.hypot(a.x-b.x,a.y-b.y);if(l<130){cx.strokeStyle=`rgba(41,224,255,${.25*(1-l/130)})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
@@ -69,8 +69,9 @@ const tm=$('#tm');for(const [c,t] of [['cm','// profile.config.js'],['','const d
 const o={v:0},tl=gsap.timeline();document.body.style.overflow='hidden';
 tl.from('#pre p',{opacity:0,x:-20,stagger:.25,duration:.4}).to(o,{v:100,duration:1.3,ease:'power1.inOut',onUpdate:()=>{$('#pct').textContent=Math.round(o.v)+'%';$('#pre .bar i').style.width=o.v+'%'}},.2)
 .to('#pre',{yPercent:-100,duration:.9,ease:'expo.inOut',onComplete:()=>{$('#pre').remove();document.body.style.overflow=''}})
-.from('#hero .ch',{y:70,opacity:0,stagger:.03,duration:.9,ease:'expo.out'},'-=.3')
-.from('#hero .lbl,#hero .typed,#hero .lead,#hero .cta',{y:24,opacity:0,stagger:.12,duration:.7},'-=.7').from('.term',{x:60,opacity:0,duration:.9,ease:'expo.out'},'-=.9').call(startType);
+.from(touch?'#hero .ln':'#hero .ch',{y:touch?36:70,opacity:0,stagger:touch?.12:.03,duration:.9,ease:touch?'power3.out':'expo.out'},'-=.3')
+.from('#hero .lbl,#hero .typed,#hero .lead,#hero .cta',{y:24,opacity:0,stagger:.12,duration:.7},'-=.7').from('.term',{x:60,opacity:0,duration:.9,ease:'expo.out'},'-=.9').call(()=>{intro=false;startType()});
+tl.pause();Promise.race([document.fonts.ready,sleep(1500)]).then(()=>tl.play());
 /* scroll animations (always on, also on phones) */
 const dist=R?20:60;
 gsap.to('#pb',{scaleX:1,ease:'none',scrollTrigger:{scrub:.3,start:0,end:'max'}});
@@ -109,7 +110,7 @@ c3.addEventListener('mouseenter',()=>hov=true);c3.addEventListener('mouseleave',
 c3.addEventListener('click',e=>{const b=e.target.closest('.ct');if(!b)return;if(moved>6){e.stopPropagation();e.preventDefault();return}const an=((((+b.dataset.i)*step+S.rot)%360)+540)%360-180;if(Math.abs(an)>35){e.stopPropagation();e.preventDefault();gsap.to(S,{rot:S.rot-an,duration:.9,ease:'expo.out'})}},true);
 $('#cpv').onclick=()=>gsap.to(S,{rot:S.rot+step,duration:.8,ease:'expo.out'});$('#cnx').onclick=()=>gsap.to(S,{rot:S.rot-step,duration:.8,ease:'expo.out'});
 ScrollTrigger.create({trigger:'#cert',start:'top 75%',end:'bottom 10%',onEnter:()=>gsap.to(S,{ent:1,duration:2,ease:'expo.out'}),onEnterBack:()=>gsap.to(S,{ent:1,duration:2,ease:'expo.out'}),onLeave:()=>gsap.to(S,{ent:0,duration:.5}),onLeaveBack:()=>gsap.to(S,{ent:0,duration:.5})});upd()}
-gsap.from('.fcols>div',{y:40,opacity:0,stagger:.1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'footer',start:'top 85%',toggleActions:'play reverse play reverse'}});gsap.from('.wm',{yPercent:45,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.wm',start:'top 100%',toggleActions:'play reverse play reverse'}});
+gsap.from('.fcols>div',{y:40,opacity:0,stagger:.1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'footer',start:'top 85%',toggleActions:'play reverse play reverse'}});new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting))).observe($('.wm'));
 gsap.from('.mq',{opacity:0,scaleX:.9,duration:1,scrollTrigger:{trigger:'.mq',start:'top 95%',toggleActions:'play reverse play reverse'}});
 /* spotlight, cursor, magnetic */
 addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.sp');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
@@ -135,9 +136,10 @@ addEventListener('keydown',e=>{if(!lb.hidden){if(e.key=='Escape')closeL();if(e.k
 const clk=()=>$('#clk').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit'}).format(new Date());clk();setInterval(clk,30000);
 $('#cpb').onclick=async()=>{try{await navigator.clipboard.writeText(p.email);$('#cpb').textContent='Copied ✔'}catch(e){$('#cpb').textContent='Copy failed'}setTimeout(()=>$('#cpb').textContent='Copy email',1800)};
 $('#cf').onsubmit=async e=>{e.preventDefault();const f=e.target,fs=$('#fs'),b=f.querySelector('.btn');
-if(!API){const sub='Project enquiry from '+f.n.value,body=f.m.value+'\n\n'+f.n.value+' ('+f.e.value+')';if(touch)location.href=`mailto:${p.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;else window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(p.email)+'&su='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body),'_blank','noopener');fs.textContent='Opening your email app...';return}
+if(!d.inboxUrl){fs.textContent='The message box is not set up yet. Please email '+p.email;return}
 b.disabled=true;fs.textContent='Sending...';
-try{const r=await fetch(API+'/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:f.n.value,email:f.e.value,message:f.m.value,hp:f.hp.value})});if(r.ok){fs.textContent='Message sent ✔ Thank you, I will reply soon.';f.reset()}else{const j=await r.json().catch(()=>({}));fs.textContent=j.error||'Could not send. Please email me instead.'}}catch(x){fs.textContent='Network error. Please email me instead.'}b.disabled=false};
+try{const r=await fetch(d.inboxUrl,{method:'POST',body:JSON.stringify({action:'send',name:f.n.value,email:f.e.value,message:f.m.value,hp:f.hp.value})}),j=await r.json();
+if(j.ok){fs.textContent='Message sent ✔ Thank you, I will reply soon.';f.reset()}else fs.textContent=j.error||'Could not send. Please try again.'}catch(x){fs.textContent='Could not send. Please email '+p.email}b.disabled=false};
 $('#top').onclick=()=>LN?LN.scrollTo(0):scrollTo({top:0,behavior:'smooth'});
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t&&LN){e.preventDefault();LN.scrollTo(t)}}));
 $$('a[href^="mailto:"]').forEach(a=>a.addEventListener('click',e=>{if(touch)return;e.preventDefault();window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]),'_blank','noopener')}));
