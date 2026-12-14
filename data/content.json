@@ -125,7 +125,8 @@
    "result": "Clients see progress without asking, and blockers are caught while they are still small.",
    "image": "",
    "link": "",
-   "status": "Done"
+   "status": "Done",
+   "hidden": true
   },
   {
    "title": "API Integration Test Plan",
