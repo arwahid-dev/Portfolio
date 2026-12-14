@@ -16,9 +16,10 @@
   "facebook": "",
   "instagram": "",
   "available": "Open to opportunities",
-  "phone": "+8801811795065",
+  "phone": "123456789",
   "resume": "",
-  "_h": {}
+  "github": "",
+  "mapLink": ""
  },
  "stats": [
   {
@@ -30,7 +31,7 @@
    "l": "published research paper"
   },
   {
-   "n": 7,
+   "n": 10,
    "l": "projects and case studies"
   },
   {
@@ -117,8 +118,7 @@
    "result": "Clients see progress without asking, and blockers are caught while they are still small.",
    "image": "",
    "link": "",
-   "status": "Done",
-   "hidden": true
+   "status": "Done"
   },
   {
    "title": "API Integration Test Plan",
@@ -147,7 +147,7 @@
    "result": "Releases go out with tested flows, a known-issues list and a signed acceptance.",
    "image": "",
    "link": "",
-   "status": "Ongoing"
+   "status": "Done"
   },
   {
    "title": "Documentation and Handover Hub",
@@ -176,8 +176,36 @@
    "result": "New team members and clients can find answers without asking.",
    "image": "",
    "link": "",
-   "status": "Done",
-   "hidden": true
+   "status": "Done"
+  },
+  {
+   "title": "Hospital Appointment App, UX Case Study",
+   "type": "UI/UX",
+   "year": "2025",
+   "role": "UX research and UI design",
+   "summary": "A booking flow that lets patients find a doctor and confirm a slot in a few taps.",
+   "problem": "Patients call to book, wait on hold and miss slots. Front desks juggle calls and paper registers.",
+   "process": [
+    "Interview patients and front-desk staff to find pain points",
+    "Map the booking journey and write personas",
+    "Sketch wireframes, then build a clickable prototype",
+    "Test with five users and fix the biggest problems first"
+   ],
+   "deliverables": [
+    "User journey map",
+    "Low and high fidelity wireframes",
+    "Clickable prototype",
+    "Usability test report"
+   ],
+   "tools": [
+    "UX research",
+    "Wireframing",
+    "Prototyping"
+   ],
+   "result": "A tested booking flow with a clear path from search to confirmation, ready for developer handover.",
+   "image": "",
+   "link": "",
+   "status": "Done"
   },
   {
    "title": "Admin Dashboard UI Kit",
@@ -210,7 +238,7 @@
   },
   {
    "title": "Tech Startup Brand Identity",
-   "type": "UI/UX",
+   "type": "Graphics",
    "year": "2025",
    "role": "Brand and graphic design",
    "summary": "A full identity kit: logo, colors, type, and templates a team can use on its own.",
@@ -320,35 +348,6 @@
    "image": "",
    "link": "",
    "status": "Done"
-  },
-  {
-   "title": "Hospital Appointment App, UX Case Study",
-   "type": "UI/UX",
-   "year": "2024",
-   "role": "UX research and UI design",
-   "summary": "A booking flow that lets patients find a doctor and confirm a slot in a few taps.",
-   "problem": "Patients call to book, wait on hold and miss slots. Front desks juggle calls and paper registers.",
-   "process": [
-    "Interview patients and front-desk staff to find pain points",
-    "Map the booking journey and write personas",
-    "Sketch wireframes, then build a clickable prototype",
-    "Test with five users and fix the biggest problems first"
-   ],
-   "deliverables": [
-    "User journey map",
-    "Low and high fidelity wireframes",
-    "Clickable prototype",
-    "Usability test report"
-   ],
-   "tools": [
-    "UX research",
-    "Wireframing",
-    "Prototyping"
-   ],
-   "result": "A tested booking flow with a clear path from search to confirmation, ready for developer handover.",
-   "image": "",
-   "link": "",
-   "status": "Done"
   }
  ],
  "experience": [
@@ -434,8 +433,5 @@
   "API oversight",
   "Documentation"
  ],
- "hide": {
-  "projects": false,
-  "contact": false
- }
+ "hide": {}
 }
