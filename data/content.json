@@ -189,7 +189,8 @@
    "result": "New team members and clients can find answers without asking.",
    "image": "",
    "link": "",
-   "status": "Done"
+   "status": "Done",
+   "hidden": true
   },
   {
    "title": "Hospital Appointment App, UX Case Study",
