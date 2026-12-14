@@ -1,6 +1,6 @@
 {
  "profile": {
-  "name": "Abdur Rahman Wahid",
+  "name": "Abdur Rahman",
   "role": "Software Operations Coordinator",
   "roles": [
    "Software Operations Coordinator",
@@ -17,7 +17,8 @@
   "instagram": "",
   "available": "Open to opportunities",
   "phone": "+8801811795065",
-  "resume": ""
+  "resume": "",
+  "_h": {}
  },
  "stats": [
   {
@@ -434,6 +435,7 @@
   "Documentation"
  ],
  "hide": {
-  "projects": false
+  "projects": false,
+  "contact": false
  }
 }
