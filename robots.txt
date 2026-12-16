@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Sitemap: https://abdur-rahman-wahid.netlify.app/sitemap.xml

@@ -31,11 +31,8 @@
   "_h": {
    "resume": true,
    "linkedin": true,
-   "instagram": true,
-   "inboxUrl": true
-  },
-  "goatcounter": "wahid",
-  "inboxUrl": ""
+   "instagram": true
+  }
  },
  "stats": [
   {
@@ -103,12 +100,9 @@
     "Trello"
    ],
    "result": "Developers get one clear brief per task and clients confirm scope before work starts, so surprise changes drop.",
-   "image": "assets/uploads/1797405949492-Escape_Manual_Processes_with_ASHDEVS.png",
+   "image": "",
    "link": "",
-   "status": "Done",
-   "_h": {
-    "image": true
-   }
+   "status": "Done"
   },
   {
    "title": "Sprint and Milestone Tracker",
@@ -477,9 +471,7 @@
   "API oversight",
   "Documentation"
  ],
- "hide": {
-  "services": true
- },
+ "hide": {},
  "inboxUrl": "https://script.google.com/macros/s/AKfycbwUZvFMALw0RCNli1rUVtFTP7k3KkPvohHCWBMVpzePvajIhC7Mp4iCAmC9D445SHNU/exec",
  "workflow": [
   {
