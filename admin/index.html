@@ -60,11 +60,10 @@ const PT={name:'',role:'',roles:[],photoTags:[],tagline:'',about:'',email:'',pho
 const T={workflow:{title:'',text:''},stats:{n:0,l:''},services:{tag:'',title:'',text:''},projects:{title:'',type:'Operations',year:'2026',role:'',summary:'',problem:'',process:[],deliverables:[],tools:[],result:'',status:'Done',image:'',link:''},experience:{org:'',logo:'',title:'',period:'',points:[]},achievements:{tag:'',title:'',text:''},certificates:{title:'',issuer:'',image:''}};
 const SEC={workflow:[['workflow','How I work section']],profile:[['about','About section (photo and text)'],['contact','Contact form section']],stats:[['stats','Numbers row']],services:[['services','What I do section']],projects:[['projects','Projects section']],experience:[['experience','Experience section']],achievements:[['achievements','Recognition section']],certificates:[['certificates','Certificates section']],skills:[['skills','Scrolling skills strip'],['lab','Skills sphere section']]};
 const BASE=location.origin+location.pathname.replace(/admin(\/(index\.html)?)?$/,'');
-const PEND={},PREV={};
 let C,tab='home',cfg={};try{cfg=JSON.parse(localStorage.cfg||'{}')||{}}catch(e){localStorage.removeItem('cfg')}
 const A=p=>`https://api.github.com/repos/${cfg.repo}/contents/${p}`,GH=()=>({Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'});
 const b64=s=>btoa(unescape(encodeURIComponent(s))),say=t=>{const m=$('#msg');if(m)m.textContent=t},mark=()=>{localStorage.draft=JSON.stringify(C);say('Unsaved changes. Click Publish to put them live.')};
-const guess=()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/);if(!m)return'arwahid-dev/Portfolio';const seg=location.pathname.split('/').filter(Boolean)[0];return m[1]+'/'+(seg&&seg!='admin'?seg:location.hostname)};
+const guess=()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/);if(!m)return'';const seg=location.pathname.split('/').filter(Boolean)[0];return m[1]+'/'+(seg&&seg!='admin'?seg:location.hostname)};
 function login(msg){app.innerHTML=`<div class="login"><div class="brand">&lt;Wahid/&gt;<small>admin</small></div><div class="card"><h2>Sign in</h2><p class="muted">Enter your repository and GitHub token once. They are saved in this browser, so you stay signed in until you log out.</p><div class="f"><label>Repository (username/repo)</label><input id="r" value="${X(cfg.repo||guess())}"></div><div class="f"><label>Branch</label><input id="b" value="${X(cfg.branch||'main')}"></div><div class="f"><label>GitHub token</label><input id="t" type="password" autocomplete="off"></div><button class="bt" id="go">Sign in</button> <span id="msg" style="margin:0 0 0 8px">${X(msg||'')}</span><small style="margin-top:14px">Use Log out on shared computers. The token needs Contents: Read and write on your repository.</small></div></div>`;
 $('#t').addEventListener('keydown',e=>{if(e.key=='Enter')$('#go').click()});
 $('#go').onclick=async()=>{cfg={repo:$('#r').value.trim(),branch:$('#b').value.trim()||'main',token:$('#t').value.trim()};if(!cfg.token)return say('Paste your GitHub token.');say('Signing in...');const er=await load();if(er)return say(er);localStorage.cfg=JSON.stringify(cfg)}}
@@ -112,7 +111,25 @@ if(!tok){vb.innerHTML='<p class="muted">To show the numbers here, create a read-
 const gc='https://'+code+'.goatcounter.com',api=async p=>{const r=await fetch(gc+'/api/v0/'+p,{headers:{Authorization:'Bearer '+tok}});if(!r.ok)throw r.status;return r.json()};
 const now=new Date(),iso=d=>d.toISOString(),st=n=>{const d=new Date(now);d.setDate(d.getDate()-n);d.setHours(0,0,0,0);return iso(d)},q=n=>'start='+encodeURIComponent(st(n))+'&end='+encodeURIComponent(iso(now)),g=(k,p)=>window.__DEMO?Promise.resolve(DV[k]):api(p);
 vb.textContent='Loading...';
-try{const [a,w,m,al,h,l]=await Promise.all([g('a','stats/total?'+q(0)),g('w','stats/total?'+q(6)),g('m','stats/total?'+q(29)),g('al','stats/total?start=2020-01-01T00%3A00%3A00Z&end='+encodeURIComponent(iso(now))),g('h','stats/hits?limit=5&'+q(29)),g('l','stats/locations?limit=5&'+q(29))]);
+try {
+  const pause = () => new Promise(resolve => setTimeout(resolve, 1500));
+
+  const a = await g('a', 'stats/total?' + q(0));
+  await pause();
+
+  const w = await g('w', 'stats/total?' + q(6));
+  await pause();
+
+  const m = await g('m', 'stats/total?' + q(29));
+  await pause();
+
+  const al = await g('al', 'stats/total?start=2020-01-01T00%3A00%3A00Z&end=' + encodeURIComponent(iso(now)));
+  await pause();
+
+  const h = await g('h', 'stats/hits?limit=5&' + q(29));
+  await pause();
+
+  const l = await g('l', 'stats/locations?limit=5&' + q(29));
 const n=r=>Number((r&&(r.total??r.total_utc))||0).toLocaleString(),li=(arr,f)=>arr.length?arr.map(x=>'<div class="li"><span>'+X(f(x))+'</span><b>'+Number(x.count||0).toLocaleString()+'</b></div>').join(''):'<p class="muted">No data yet.</p>';
 vb.innerHTML='<div class="vs"><div><b>'+n(a)+'</b><small>Today</small></div><div><b>'+n(w)+'</b><small>Last 7 days</small></div><div><b>'+n(m)+'</b><small>Last 30 days</small></div><div><b>'+n(al)+'</b><small>All time</small></div></div><div class="g2"><div><h3>Top pages</h3>'+li((h.hits||[]).slice(0,5),x=>x.path||'/')+'</div><div><h3>Top countries</h3>'+li((l.stats||[]).slice(0,5),x=>x.name||x.id||'Unknown')+'</div></div>';
 c.querySelector('#vsub').textContent='Updated '+now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})
@@ -139,17 +156,13 @@ if(Array.isArray(v)){const i=el('textarea');i.rows=Math.max(3,v.length+1);i.valu
 if(k=='type'){const s=el('select');[...new Set(['Operations','UI/UX','Graphics','Research',v])].forEach(o=>{const op=el('option');op.textContent=o;s.append(op)});s.value=v;s.onchange=()=>{P[k]=s.value;mark()};w.append(s);return w}
 const i=el(LONG.has(k)||String(v).length>70?'textarea':'input'),num=typeof v==='number';if(num)i.type='number';i.value=v;i.oninput=()=>{P[k]=num?+i.value:i.value;mark()};
 if(/^(link|linkedin|facebook|instagram|github|mapLink|inboxUrl)$/.test(k))i.placeholder='https://...';w.append(i);
-if(/^(image|photo|resume|logo)$/.test(k)){const pv=el('img','pv'),sp=()=>{pv.style.display=i.value&&k!='resume'?'block':'none';pv.src=PREV[i.value]||(/^https?:/.test(i.value)?i.value:BASE+i.value)};sp();i.addEventListener('input',sp);
-const u=el('input');u.type='file';u.accept=k=='resume'?'.pdf,.doc,.docx':'image/*';u.style.marginTop='8px';u.onchange=async()=>{const f=u.files[0];if(!f)return;if(window.__DEMO)return say('Demo preview: uploads are disabled.');say('Adding file...');const s=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f)});const path='assets/uploads/'+Date.now()+'-'+f.name.replace(/[^\w.-]/g,'_');PEND[path]=s;PREV[path]=URL.createObjectURL(f);i.value=path;P[k]=path;sp();mark();say('File added. It is saved to your site when you click Publish.')};w.append(pv,u)}
+if(/^(image|photo|resume|logo)$/.test(k)){const pv=el('img','pv'),sp=()=>{pv.style.display=i.value&&k!='resume'?'block':'none';pv.src=/^https?:/.test(i.value)?i.value:BASE+i.value};sp();i.addEventListener('input',sp);
+const u=el('input');u.type='file';u.accept=k=='resume'?'.pdf,.doc,.docx':'image/*';u.style.marginTop='8px';u.onchange=async()=>{const f=u.files[0];if(!f)return;if(window.__DEMO)return say('Demo preview: uploads are disabled.');say('Uploading file...');const s=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f)});
+const path='assets/uploads/'+Date.now()+'-'+f.name.replace(/[^\w.-]/g,'_'),r=await fetch(A(path),{method:'PUT',headers:GH(),body:JSON.stringify({message:'Upload file',content:s,branch:cfg.branch})});
+if(r.ok){i.value=path;P[k]=path;sp();mark();say('File uploaded. Click Publish to use it.')}else say('Upload failed ('+r.status+').')};w.append(pv,u)}
 return w}
-async function publish(){if(window.__DEMO)return say('Demo preview: publishing is disabled.');say('Publishing...');
-const gg=async(p,o={})=>{const r=await fetch('https://api.github.com/repos/'+cfg.repo+p,{...o,headers:{...GH(),'content-type':'application/json'}});if(!r.ok)throw r.status;return r.json()};
-try{const ref=await gg('/git/ref/heads/'+cfg.branch),cm=await gg('/git/commits/'+ref.object.sha),used=JSON.stringify(C),tree=[];
-for(const [path,b] of Object.entries(PEND)){if(!used.includes(path))continue;const bl=await gg('/git/blobs',{method:'POST',body:JSON.stringify({content:b,encoding:'base64'})});tree.push({path,mode:'100644',type:'blob',sha:bl.sha})}
-const cb=await gg('/git/blobs',{method:'POST',body:JSON.stringify({content:JSON.stringify(C,null,1),encoding:'utf-8'})});tree.push({path:'data/content.json',mode:'100644',type:'blob',sha:cb.sha});
-const tr=await gg('/git/trees',{method:'POST',body:JSON.stringify({base_tree:cm.tree.sha,tree})}),nc=await gg('/git/commits',{method:'POST',body:JSON.stringify({message:'Update portfolio content',tree:tr.sha,parents:[ref.object.sha]})});
-await gg('/git/refs/heads/'+cfg.branch,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});
-Object.keys(PEND).forEach(k=>delete PEND[k]);localStorage.removeItem('draft');say('Published in one update. Your site refreshes in about a minute.')}
-catch(e){say(e==403||e==404?'Publish failed ('+e+'). Your token cannot write to this repository. In GitHub, edit the token: select this repository and set Contents to Read and write.':'Publish failed ('+e+').')}}
+async function publish(){if(window.__DEMO)return say('Demo preview: publishing is disabled.');say('Publishing...');let r=await fetch(A('data/content.json')+'?ref='+cfg.branch,{headers:GH()});if(!r.ok)return say('Could not reach the repo ('+r.status+').');const sha=(await r.json()).sha;
+r=await fetch(A('data/content.json'),{method:'PUT',headers:GH(),body:JSON.stringify({message:'Update portfolio content',content:b64(JSON.stringify(C,null,1)),sha,branch:cfg.branch})});
+if(r.ok){localStorage.removeItem('draft');say('Published. The live site updates in about a minute.')}else say(r.status==403||r.status==404?'Publish failed ('+r.status+'). Your token can read but not write. In GitHub, edit the token and set Contents to Read and write.':'Publish failed ('+r.status+').')}
 (async()=>{if(window.__DEMO){C=window.__DEMO;cfg={repo:'demo/portfolio',branch:'main',token:''};C.hide=C.hide||{};return shell()}if(cfg.token){const er=await load();if(!er)return;login(er)}else login()})();
 </script></body></html>
