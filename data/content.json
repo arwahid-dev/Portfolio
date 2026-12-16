@@ -31,7 +31,8 @@
   "_h": {
    "resume": true,
    "linkedin": true,
-   "instagram": true
+   "instagram": true,
+   "inboxUrl": true
   },
   "goatcounter": "wahid",
   "inboxUrl": "https://script.google.com/macros/s/AKfycbwUZvFMALw0RCNli1rUVtFTP7k3KkPvohHCWBMVpzePvajIhC7Mp4iCAmC9D445SHNU/exec"
