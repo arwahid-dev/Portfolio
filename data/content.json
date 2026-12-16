@@ -106,7 +106,9 @@
    "image": "assets/uploads/1797405949492-Escape_Manual_Processes_with_ASHDEVS.png",
    "link": "",
    "status": "Done",
-   "_h": {}
+   "_h": {
+    "image": true
+   }
   },
   {
    "title": "Sprint and Milestone Tracker",
