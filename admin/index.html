@@ -111,7 +111,25 @@ if(!tok){vb.innerHTML='<p class="muted">To show the numbers here, create a read-
 const gc='https://'+code+'.goatcounter.com',api=async p=>{const r=await fetch(gc+'/api/v0/'+p,{headers:{Authorization:'Bearer '+tok}});if(!r.ok)throw r.status;return r.json()};
 const now=new Date(),iso=d=>d.toISOString(),st=n=>{const d=new Date(now);d.setDate(d.getDate()-n);d.setHours(0,0,0,0);return iso(d)},q=n=>'start='+encodeURIComponent(st(n))+'&end='+encodeURIComponent(iso(now)),g=(k,p)=>window.__DEMO?Promise.resolve(DV[k]):api(p);
 vb.textContent='Loading...';
-try{const [a,w,m,al,h,l]=await Promise.all([g('a','stats/total?'+q(0)),g('w','stats/total?'+q(6)),g('m','stats/total?'+q(29)),g('al','stats/total?start=2020-01-01T00%3A00%3A00Z&end='+encodeURIComponent(iso(now))),g('h','stats/hits?limit=5&'+q(29)),g('l','stats/locations?limit=5&'+q(29))]);
+try {
+  const pause = () => new Promise(resolve => setTimeout(resolve, 1500));
+
+  const a = await g('a', 'stats/total?' + q(0));
+  await pause();
+
+  const w = await g('w', 'stats/total?' + q(6));
+  await pause();
+
+  const m = await g('m', 'stats/total?' + q(29));
+  await pause();
+
+  const al = await g('al', 'stats/total?start=2020-01-01T00%3A00%3A00Z&end=' + encodeURIComponent(iso(now)));
+  await pause();
+
+  const h = await g('h', 'stats/hits?limit=5&' + q(29));
+  await pause();
+
+  const l = await g('l', 'stats/locations?limit=5&' + q(29));
 const n=r=>Number((r&&(r.total??r.total_utc))||0).toLocaleString(),li=(arr,f)=>arr.length?arr.map(x=>'<div class="li"><span>'+X(f(x))+'</span><b>'+Number(x.count||0).toLocaleString()+'</b></div>').join(''):'<p class="muted">No data yet.</p>';
 vb.innerHTML='<div class="vs"><div><b>'+n(a)+'</b><small>Today</small></div><div><b>'+n(w)+'</b><small>Last 7 days</small></div><div><b>'+n(m)+'</b><small>Last 30 days</small></div><div><b>'+n(al)+'</b><small>All time</small></div></div><div class="g2"><div><h3>Top pages</h3>'+li((h.hits||[]).slice(0,5),x=>x.path||'/')+'</div><div><h3>Top countries</h3>'+li((l.stats||[]).slice(0,5),x=>x.name||x.id||'Unknown')+'</div></div>';
 c.querySelector('#vsub').textContent='Updated '+now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})
