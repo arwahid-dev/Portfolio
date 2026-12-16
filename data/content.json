@@ -105,7 +105,10 @@
    "result": "Developers get one clear brief per task and clients confirm scope before work starts, so surprise changes drop.",
    "image": "",
    "link": "",
-   "status": "Done"
+   "status": "Done",
+   "_h": {
+    "image": true
+   }
   },
   {
    "title": "Sprint and Milestone Tracker",
@@ -474,7 +477,9 @@
   "API oversight",
   "Documentation"
  ],
- "hide": {},
+ "hide": {
+  "services": true
+ },
  "inboxUrl": "https://script.google.com/macros/s/AKfycbwUZvFMALw0RCNli1rUVtFTP7k3KkPvohHCWBMVpzePvajIhC7Mp4iCAmC9D445SHNU/exec",
  "workflow": [
   {
