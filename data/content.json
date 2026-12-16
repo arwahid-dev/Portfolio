@@ -472,5 +472,27 @@
   "Documentation"
  ],
  "hide": {},
- "inboxUrl": "https://script.google.com/macros/s/AKfycbwUZvFMALw0RCNli1rUVtFTP7k3KkPvohHCWBMVpzePvajIhC7Mp4iCAmC9D445SHNU/exec"
+ "inboxUrl": "https://script.google.com/macros/s/AKfycbwUZvFMALw0RCNli1rUVtFTP7k3KkPvohHCWBMVpzePvajIhC7Mp4iCAmC9D445SHNU/exec",
+ "workflow": [
+  {
+   "title": "Understand",
+   "text": "Listen to the client and write down goals, users, deadlines and references."
+  },
+  {
+   "title": "Translate",
+   "text": "Turn requirements into clear technical tasks with acceptance criteria."
+  },
+  {
+   "title": "Track",
+   "text": "Follow backend work across databases, APIs and integrations with developers."
+  },
+  {
+   "title": "Test",
+   "text": "Coordinate testing, collect feedback and sign-off before release."
+  },
+  {
+   "title": "Deliver",
+   "text": "Document, hand over and report progress against timelines and milestones."
+  }
+ ]
 }
