@@ -91,9 +91,27 @@ $$('.pn').forEach(q=>{const on=()=>$$('.pn').forEach(x=>x.classList.toggle('on',
 gsap.set('.pc',{opacity:0});
 const pcIn=b=>{b.forEach(c=>{c.classList.add('scan');setTimeout(()=>c.classList.remove('scan'),1300)});gsap.fromTo(b,{opacity:0,x:i=>i%2?90:-90,rotate:i=>i%2?5:-5,scale:.88},{opacity:1,x:0,rotate:0,scale:1,duration:.9,stagger:.12,ease:'back.out(1.4)',overwrite:true,clearProps:'transform'})},pcOut=b=>gsap.to(b,{opacity:0,duration:.3,overwrite:true});
 ScrollTrigger.batch('.pc',{start:'top 92%',end:'bottom 8%',onEnter:pcIn,onEnterBack:pcIn,onLeave:pcOut,onLeaveBack:pcOut});
+const mmx=gsap.matchMedia();
+/* desktop and tablet: line, node and card are driven by the same scroll position, so they stay in sync both ways */
+mmx.add('(min-width:701px)',()=>{
+const tlw=$('.tlw');if(tlw){const sc=(trg,a,b)=>({trigger:trg,start:a,end:b,scrub:.4,invalidateOnRefresh:true}),head=document.createElement('i');head.className='tlh';tlw.append(head);
+gsap.fromTo('.tlline',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:sc(tlw,'top 62%','bottom 62%')});
+gsap.timeline({defaults:{ease:'none'},scrollTrigger:sc(tlw,'top 62%','bottom 62%')}).fromTo(head,{y:0},{y:()=>tlw.offsetHeight,duration:1},0).fromTo(head,{opacity:0},{opacity:1,duration:.03},0).to(head,{opacity:0,duration:.04},.96);
+$$('.ti').forEach(t=>{const c=t.querySelector('.xc'),n=t.querySelector('.nd');
+gsap.fromTo(c,{x:-70,opacity:0,scale:.96},{x:0,opacity:1,scale:1,ease:'power2.out',scrollTrigger:sc(t,'top 84%','top 62%')});
+gsap.fromTo(n,{scale:0},{scale:1,ease:'back.out(3)',scrollTrigger:sc(t,'top 66%','top 60%')})});
+return()=>head.remove()}});
+/* desktop and tablet: recognition rows enter when they come into view and leave when they pass the top */
+mmx.add('(min-width:701px)',()=>{const rows=$$('.ac');if(!rows.length)return;
+gsap.set(rows,{opacity:0,x:-80,clipPath:'inset(0 100% 0 0)'});
+const inn=b=>gsap.to(b,{opacity:1,x:0,clipPath:'inset(0 0% 0 0)',duration:.9,stagger:.1,ease:'expo.out',overwrite:true}),out=b=>gsap.to(b,{opacity:0,x:-80,clipPath:'inset(0 100% 0 0)',duration:.5,stagger:.05,ease:'power2.in',overwrite:true});
+ScrollTrigger.batch(rows,{start:'top 92%',end:'bottom 8%',onEnter:inn,onEnterBack:inn,onLeave:out,onLeaveBack:out})});
+/* phones: unchanged */
+mmx.add('(max-width:700px)',()=>{
 gsap.from('.tlline',{scaleY:0,ease:'none',scrollTrigger:{trigger:'.tlw',start:'top 70%',end:'bottom 70%',scrub:true}});
 $$('.ti').forEach(t=>{gsap.from(t,{x:-40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:t,start:'top 85%',toggleActions:'play reverse play reverse'}});gsap.from(t.querySelector('.nd'),{scale:0,duration:.6,ease:'back.out(3)',scrollTrigger:{trigger:t,start:'top 85%',toggleActions:'play reverse play reverse'}})});
 gsap.from('.ac',{x:-80,opacity:0,clipPath:'inset(0 100% 0 0)',stagger:.12,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#rec .ac',start:'top 88%',toggleActions:'play reverse play reverse'}});
+});
 const f0=$('.ah[aria-expanded=true]');if(f0){gsap.set(f0.nextElementSibling,{height:'auto'});f0.parentElement.classList.add('open')}
 $$('.ah').forEach(b=>b.onclick=()=>{const open=b.getAttribute('aria-expanded')=='true';$$('.ah[aria-expanded=true]').forEach(x=>{if(x!=b){x.setAttribute('aria-expanded','false');x.parentElement.classList.remove('open');gsap.to(x.nextElementSibling,{height:0,duration:.5})}});b.setAttribute('aria-expanded',String(!open));b.parentElement.classList.toggle('open',!open);gsap.to(b.nextElementSibling,{height:open?0:'auto',duration:.6,ease:'power3.out',onComplete:()=>ScrollTrigger.refresh()})});
 const rg3=$('.ring3'),cts=$$('.ct'),n3=cts.length;
@@ -177,5 +195,5 @@ addEventListener('pointerup',()=>{down=false});addEventListener('pointercancel',
 sk.addEventListener('mousemove',e=>{if(down)return;const b=sk.getBoundingClientRect();tvb=((e.clientX-b.left)/b.width-.5)*.02+.002;tva=-((e.clientY-b.top)/b.height-.5)*.02});
 sk.addEventListener('mouseleave',()=>{tva=.0025*sl;tvb=.005*sl});
 ScrollTrigger.create({trigger:'#lab',start:'top 75%',end:'bottom 10%',onEnter:()=>gsap.to(S,{ent:1,duration:1.6,ease:'expo.out'}),onEnterBack:()=>gsap.to(S,{ent:1,duration:1.6,ease:'expo.out'}),onLeave:()=>gsap.to(S,{ent:0,duration:.5}),onLeaveBack:()=>gsap.to(S,{ent:0,duration:.5})});draw()}
-ScrollTrigger.sort();setTimeout(()=>ScrollTrigger.refresh(),2200);
+ScrollTrigger.sort();setTimeout(()=>ScrollTrigger.refresh(),2200);addEventListener('load',()=>ScrollTrigger.refresh());
 })();

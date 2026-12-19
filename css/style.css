@@ -245,3 +245,7 @@ nav{padding:4px 4px 4px 18px;gap:8px;top:10px;border-radius:99px}
 .dock{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:.35s}.dock.on{opacity:1;transform:none;pointer-events:auto}
 .dock a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#0d1424;border:1px solid #29e0ff66;color:var(--c);text-decoration:none;box-shadow:0 8px 26px #000a,0 0 20px #29e0ff33;transition:transform .25s}.dock a.wa{color:#25d366;border-color:#25d36677}.dock a:hover{transform:translateY(-3px) scale(1.06)}
 .dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}body.mo .dock{display:none}
+
+/* timeline head that rides the scrolling line */
+.tlh{position:absolute;left:1px;top:0;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c),0 0 42px var(--c);opacity:0;pointer-events:none;z-index:2}
+@media(max-width:700px){.tlh{display:none}}
